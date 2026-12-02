@@ -172,16 +172,16 @@ window.GALLERY_CATEGORIES = [
     number: "05",
     title: "Short-Form Video & Reels",
     intro:
-      "Vertical short-form videos of products, showrooms, and everyday comfort, made for social feeds.",
-    brands: ["Hooga", "Mooni", "Dunlopillo", "Porta Mobili", "Metal-Lite", "BW"],
+      "Vertical social reels and widescreen brand films of products, craftsmanship, showrooms, and everyday comfort.",
+    brands: ["Etro Home Interiors", "Riflessi", "BW", "Hooga", "Mooni", "Dunlopillo", "Porta Mobili", "Metal-Lite"],
     role: "Video capture and editing",
-    deliverables: "Product, showroom, lifestyle, and event reels",
+    deliverables: "Product, showroom, lifestyle, and event reels; brand, catalogue, and making-of films",
     objective:
       "Present each product or space in a few seconds of clear, well-paced footage that holds attention in a scrolling feed.",
     lede:
-      "Short vertical videos that present products and spaces for fast-moving social feeds.",
+      "Social reels and brand films that present products, craft, and spaces.",
     description:
-      "Vertical product, showroom, and lifestyle reels for Hooga, Mooni, Dunlopillo, Porta Mobili, and Metal-Lite — short-form video by Gil Tejano Culas.",
+      "Product, showroom, and lifestyle reels and brand films for Etro Home Interiors, Riflessi, BW, Hooga, Mooni, Dunlopillo, Porta Mobili, and Metal-Lite — video by Gil Tejano Culas.",
     // Poster frames (assets/videos/short-form-reels/*.jpg) of the reels the
     // homepage previews show, in order. Display order on the reels page
     // itself is set in scripts/gallery-priority.js.
@@ -193,12 +193,10 @@ window.GALLERY_CATEGORIES = [
       "1120JUNE-REELS_Dunlopillo-Dr.Flex.jpg", // Dunlopillo — Dr. Flex
       "MOONI REEL.jpg", // Mooni — "A day with Mooni"
       "0904 4 THOMAS.jpg", // Hooga — Thomas sofa
-      "FRW2.jpg", // Dunlopillo — store
+      "RIFLESSI NUBOLA.jpg", // Riflessi — Nubola glass lamp
       "MYW16.jpg", // smart lighting, "Morning"
       "PORTA.jpg", // Porta Mobili — living room
       "h08129.jpg", // Hooga — Tate armchair
-      "260429 9.jpg", // "Meet Alloy"
-      "HOOGA JR3.jpg", // Hooga × SoFA Design Institute event
       "MOONI JULY 1.jpg", // Mooni — "Still can't sleep?"
       "0624(1).jpg", // BW — sofa
       "WALL_MINI_JARDIM_LOOP.jpg", // outdoor wall lights

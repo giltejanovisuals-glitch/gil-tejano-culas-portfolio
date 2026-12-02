@@ -373,8 +373,8 @@ window.MOBILE_GALLERY_DATA = [
     "id": "short-form-video-reels",
     "label": "MOTION",
     "title": "Short-Form Video & Reels",
-    "description": "Short vertical videos for social feeds.",
-    "count": 54,
+    "description": "Social reels and brand films.",
+    "count": 62,
     "unit": "videos",
     "number": "05",
     "previews": [
@@ -428,11 +428,11 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/0904 4 THOMAS.mp4"
       },
       {
-        "src": "assets/images/home-previews/short-form-video-reels/frw2-5gh7.webp",
+        "src": "assets/images/home-previews/short-form-video-reels/riflessi-nubola-211f.webp",
         "width": 640,
         "height": 1138,
-        "reel": "FRW2.mp4",
-        "reelPreview": "previews/FRW2.mp4"
+        "reel": "RIFLESSI NUBOLA.mp4",
+        "reelPreview": "previews/RIFLESSI NUBOLA.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/myw16-33nz.webp",
@@ -454,20 +454,6 @@ window.MOBILE_GALLERY_DATA = [
         "height": 1138,
         "reel": "h08129.mp4",
         "reelPreview": "previews/h08129.mp4"
-      },
-      {
-        "src": "assets/images/home-previews/short-form-video-reels/260429-9-6y84.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "260429 9.mp4",
-        "reelPreview": "previews/260429 9.mp4"
-      },
-      {
-        "src": "assets/images/home-previews/short-form-video-reels/hooga-jr3-2obk.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "HOOGA JR3.mp4",
-        "reelPreview": "previews/HOOGA JR3.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/mooni-july-1-8p5m.webp",

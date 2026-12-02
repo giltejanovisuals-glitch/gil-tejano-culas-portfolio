@@ -47,263 +47,263 @@
     </script>
     <script src="js/media-fallback.js?v=07b60ab4" defer></script>
     <script src="js/overlay-history.js?v=85b78645" defer></script>
-    <script src="js/i18n.js?v=13dacfcb"></script>
+    <script src="js/i18n.js?v=e689f26e"></script>
     <link rel="stylesheet" href="css/i18n.css?v=904241a0" />
     <!-- PAGE TRANSITION HEAD START -->
     <link rel="preload" as="image" href="assets/icons/logo.png?v=2" crossorigin />
     <style>
-      /* Welcome / page-transition overlay. Inlined into every page's <head> by
-         scripts/generate-page-transition.js (edit here, then `npm run build`), so
-         it paints with the first frame: no flash of the page before it. CSS alone
-         plays and removes it (pt-out ends hidden), so it can never stick, even
-         without scripts. It never takes the pointer and nothing waits on images:
-         the whole sequence is 2200ms — mark, title and teal line settle by
-         ~600ms, hold until 1800ms, then the overlay fades over 400ms. The boot
-         script skips it after the first page of a browsing session. */
-      .pt-overlay,
-      .pt-cover {
-        --pt-bg: #f2f0ea;
-        --pt-text: #151515;
-        --pt-muted: #66645f;
-        --pt-accent: #0f4c4c;
-        --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
-        position: fixed;
-        inset: 0;
-        z-index: 2147483000;
-        background: var(--pt-bg);
-        color: var(--pt-text);
-        pointer-events: none;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .pt-overlay,
-        :root:not([data-theme="light"]) .pt-cover {
-          --pt-bg: #171b1c;
-          --pt-text: #f2f0ea;
-          --pt-muted: #b8c1bd;
-          --pt-accent: #60a899;
-        }
-      }
-      :root[data-theme="dark"] .pt-overlay,
-      :root[data-theme="dark"] .pt-cover {
-        --pt-bg: #171b1c;
-        --pt-text: #f2f0ea;
-        --pt-muted: #b8c1bd;
-        --pt-accent: #60a899;
-      }
-      .pt-overlay,
-      .pt-cover {
-        display: grid;
-        height: 100vh;
-        height: 100dvh;
-        place-items: center;
-        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-        text-align: center;
-      }
-      .pt-overlay {
-        animation: pt-out 400ms var(--pt-ease) 1800ms forwards;
-      }
-      .pt-skip .pt-overlay {
-        display: none;
-      }
-      /* Arriving at a project page from another page of the site (pt-continue):
-         the leaving page's cover already brought in the number, title and line,
-         so the overlay holds them as they are (no second entrance) for 1000ms,
-         then fades over 400ms. */
-      .pt-continue .pt-overlay {
-        animation-delay: 1000ms;
-      }
-      .pt-continue .pt-overlay .pt-number,
-      .pt-continue .pt-overlay .pt-title,
-      .pt-continue .pt-overlay .pt-line {
-        animation: none;
-      }
-      .pt-continue .pt-overlay .pt-line {
-        transform: none;
-      }
-      .pt-inner {
-        display: flex;
-        max-width: 34rem;
-        flex-direction: column;
-        align-items: center;
-      }
-      .pt-mark {
-        display: block;
-        width: clamp(48px, 13vw, 68px);
-        aspect-ratio: 304 / 180;
-        margin-bottom: clamp(18px, 3vh, 26px);
-        background: var(--pt-accent);
-        -webkit-mask: var(--pt-logo) center / contain no-repeat;
-        mask: var(--pt-logo) center / contain no-repeat;
-        animation: pt-fade 300ms var(--pt-ease) both;
-      }
-      .pt-number {
-        margin: 0 0 clamp(12px, 2.4vh, 18px);
-        color: var(--pt-accent);
-        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
-        font-size: clamp(0.78rem, 2.6vw, 0.9rem);
-        font-weight: 500;
-        letter-spacing: 0.24em;
-        font-variant-numeric: tabular-nums;
-        animation: pt-rise 350ms var(--pt-ease) both;
-      }
-      .pt-title {
-        margin: 0;
-        color: var(--pt-text);
-        font-family: var(--font-headline, "Helvetica Neue", Arial, sans-serif);
-        font-size: clamp(1.05rem, 4.6vw, 1.6rem);
-        font-weight: 400;
-        line-height: 1.25;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        text-wrap: balance;
-        animation: pt-rise 380ms var(--pt-ease) 80ms both;
-      }
-      .pt-title-home {
-        white-space: nowrap;
-      }
-      .pt-title-project {
-        max-width: 22ch;
-        font-size: clamp(1.15rem, 5.2vw, 2rem);
-        letter-spacing: 0.14em;
-      }
-      .pt-sub {
-        margin: 10px 0 0;
-        color: var(--pt-muted);
-        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
-        font-size: clamp(0.72rem, 2.9vw, 0.85rem);
-        line-height: 1.5;
-        letter-spacing: 0.04em;
-        animation: pt-rise 380ms var(--pt-ease) 150ms both;
-      }
-      .pt-sub span {
-        white-space: nowrap;
-      }
-      .pt-line {
-        display: block;
-        width: clamp(56px, 18vw, 120px);
-        height: 1px;
-        margin-top: clamp(18px, 3vh, 24px);
-        background: var(--pt-accent);
-        transform: scaleX(0);
-        animation: pt-line 420ms var(--pt-ease) 180ms both;
-      }
-      @keyframes pt-fade {
-        from { opacity: 0; transform: scale(0.96); }
-        to { opacity: 1; transform: none; }
-      }
-      @keyframes pt-rise {
-        from { opacity: 0; transform: translate3d(0, 10px, 0); }
-        to { opacity: 1; transform: none; }
-      }
-      @keyframes pt-line {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
-      @keyframes pt-out {
-        to { opacity: 0; visibility: hidden; }
-      }
-      /* Leaving for another page: a cover in the page color fades in over the
-         current one (200ms) — with the project's number, title and teal line
-         rising when the link opens a Project Gallery category, which that page's
-         overlay then holds (pt-continue) — or the next page fades in from the
-         same color (pt-arrive, 280ms). */
-      .pt-cover {
-        opacity: 0;
-        transition: opacity 200ms var(--pt-ease);
-      }
-      .pt-cover.is-visible {
-        opacity: 1;
-      }
-      .pt-cover .pt-number,
-      .pt-cover .pt-title,
-      .pt-cover .pt-line {
-        animation: none;
-        opacity: 0;
-        transform: translate3d(0, 8px, 0);
-        transition: opacity 200ms var(--pt-ease) 40ms, transform 200ms var(--pt-ease) 40ms;
-      }
-      .pt-cover .pt-line {
-        transform: scaleX(0);
-      }
-      .pt-cover.is-visible .pt-number,
-      .pt-cover.is-visible .pt-title,
-      .pt-cover.is-visible .pt-line {
-        opacity: 1;
-        transform: none;
-      }
-      :root.pt-arrive body {
-        animation: pt-arrive 280ms var(--pt-ease) both;
-      }
-      @keyframes pt-arrive {
-        from { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .pt-overlay {
-          display: none;
-        }
-        .pt-cover,
-        .pt-cover * {
-          transition: none;
-        }
-        :root.pt-arrive body {
-          animation: none;
-        }
+      /* Welcome / page-transition overlay. Inlined into every page's <head> by
+         scripts/generate-page-transition.js (edit here, then `npm run build`), so
+         it paints with the first frame: no flash of the page before it. CSS alone
+         plays and removes it (pt-out ends hidden), so it can never stick, even
+         without scripts. It never takes the pointer and nothing waits on images:
+         the whole sequence is 2200ms — mark, title and teal line settle by
+         ~600ms, hold until 1800ms, then the overlay fades over 400ms. The boot
+         script skips it after the first page of a browsing session. */
+      .pt-overlay,
+      .pt-cover {
+        --pt-bg: #f2f0ea;
+        --pt-text: #151515;
+        --pt-muted: #66645f;
+        --pt-accent: #0f4c4c;
+        --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        background: var(--pt-bg);
+        color: var(--pt-text);
+        pointer-events: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .pt-overlay,
+        :root:not([data-theme="light"]) .pt-cover {
+          --pt-bg: #171b1c;
+          --pt-text: #f2f0ea;
+          --pt-muted: #b8c1bd;
+          --pt-accent: #60a899;
+        }
+      }
+      :root[data-theme="dark"] .pt-overlay,
+      :root[data-theme="dark"] .pt-cover {
+        --pt-bg: #171b1c;
+        --pt-text: #f2f0ea;
+        --pt-muted: #b8c1bd;
+        --pt-accent: #60a899;
+      }
+      .pt-overlay,
+      .pt-cover {
+        display: grid;
+        height: 100vh;
+        height: 100dvh;
+        place-items: center;
+        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        text-align: center;
+      }
+      .pt-overlay {
+        animation: pt-out 400ms var(--pt-ease) 1800ms forwards;
+      }
+      .pt-skip .pt-overlay {
+        display: none;
+      }
+      /* Arriving at a project page from another page of the site (pt-continue):
+         the leaving page's cover already brought in the number, title and line,
+         so the overlay holds them as they are (no second entrance) for 1000ms,
+         then fades over 400ms. */
+      .pt-continue .pt-overlay {
+        animation-delay: 1000ms;
+      }
+      .pt-continue .pt-overlay .pt-number,
+      .pt-continue .pt-overlay .pt-title,
+      .pt-continue .pt-overlay .pt-line {
+        animation: none;
+      }
+      .pt-continue .pt-overlay .pt-line {
+        transform: none;
+      }
+      .pt-inner {
+        display: flex;
+        max-width: 34rem;
+        flex-direction: column;
+        align-items: center;
+      }
+      .pt-mark {
+        display: block;
+        width: clamp(48px, 13vw, 68px);
+        aspect-ratio: 304 / 180;
+        margin-bottom: clamp(18px, 3vh, 26px);
+        background: var(--pt-accent);
+        -webkit-mask: var(--pt-logo) center / contain no-repeat;
+        mask: var(--pt-logo) center / contain no-repeat;
+        animation: pt-fade 300ms var(--pt-ease) both;
+      }
+      .pt-number {
+        margin: 0 0 clamp(12px, 2.4vh, 18px);
+        color: var(--pt-accent);
+        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
+        font-size: clamp(0.78rem, 2.6vw, 0.9rem);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        font-variant-numeric: tabular-nums;
+        animation: pt-rise 350ms var(--pt-ease) both;
+      }
+      .pt-title {
+        margin: 0;
+        color: var(--pt-text);
+        font-family: var(--font-headline, "Helvetica Neue", Arial, sans-serif);
+        font-size: clamp(1.05rem, 4.6vw, 1.6rem);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-wrap: balance;
+        animation: pt-rise 380ms var(--pt-ease) 80ms both;
+      }
+      .pt-title-home {
+        white-space: nowrap;
+      }
+      .pt-title-project {
+        max-width: 22ch;
+        font-size: clamp(1.15rem, 5.2vw, 2rem);
+        letter-spacing: 0.14em;
+      }
+      .pt-sub {
+        margin: 10px 0 0;
+        color: var(--pt-muted);
+        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
+        font-size: clamp(0.72rem, 2.9vw, 0.85rem);
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        animation: pt-rise 380ms var(--pt-ease) 150ms both;
+      }
+      .pt-sub span {
+        white-space: nowrap;
+      }
+      .pt-line {
+        display: block;
+        width: clamp(56px, 18vw, 120px);
+        height: 1px;
+        margin-top: clamp(18px, 3vh, 24px);
+        background: var(--pt-accent);
+        transform: scaleX(0);
+        animation: pt-line 420ms var(--pt-ease) 180ms both;
+      }
+      @keyframes pt-fade {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes pt-rise {
+        from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes pt-line {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes pt-out {
+        to { opacity: 0; visibility: hidden; }
+      }
+      /* Leaving for another page: a cover in the page color fades in over the
+         current one (200ms) — with the project's number, title and teal line
+         rising when the link opens a Project Gallery category, which that page's
+         overlay then holds (pt-continue) — or the next page fades in from the
+         same color (pt-arrive, 280ms). */
+      .pt-cover {
+        opacity: 0;
+        transition: opacity 200ms var(--pt-ease);
+      }
+      .pt-cover.is-visible {
+        opacity: 1;
+      }
+      .pt-cover .pt-number,
+      .pt-cover .pt-title,
+      .pt-cover .pt-line {
+        animation: none;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        transition: opacity 200ms var(--pt-ease) 40ms, transform 200ms var(--pt-ease) 40ms;
+      }
+      .pt-cover .pt-line {
+        transform: scaleX(0);
+      }
+      .pt-cover.is-visible .pt-number,
+      .pt-cover.is-visible .pt-title,
+      .pt-cover.is-visible .pt-line {
+        opacity: 1;
+        transform: none;
+      }
+      :root.pt-arrive body {
+        animation: pt-arrive 280ms var(--pt-ease) both;
+      }
+      @keyframes pt-arrive {
+        from { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pt-overlay {
+          display: none;
+        }
+        .pt-cover,
+        .pt-cover * {
+          transition: none;
+        }
+        :root.pt-arrive body {
+          animation: none;
+        }
       }
     </style>
     <script>
-      /* Page-transition boot. Inlined into every page's <head> by
-         scripts/generate-page-transition.js (edit here, then `npm run build`), so
-         it runs before the overlay is parsed.
-
-         - Marks <html class="js">: styles that hide content until a script
-           reveals it are scoped to it, so nothing stays hidden if scripts fail.
-         - The branded intro (<html class="pt-intro">, about 2s, CSS only) plays
-           once per browsing session: never again on later pages, never for
-           Back/Forward, ?open= links straight to a piece, reduced motion or
-           data saving. It never blocks input; the overlay ignores the pointer.
-         - Arriving at a Project Gallery page from another page of this site
-           afterwards, its overlay holds the number, title and line the leaving
-           page's cover brought in (<html class="pt-intro pt-continue">, ~1.4s).
-         - Arriving at any other page from this site, the page fades in briefly
-           (<html class="pt-arrive">) from the leaving page's cover. */
-      (function () {
-        var root = document.documentElement;
-        root.classList.add("js");
-        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-        var backForward = nav && nav.type === "back_forward";
-        var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var saveData = navigator.connection && navigator.connection.saveData;
-        var seen = false;
-        try {
-          seen = sessionStorage.getItem("pt-seen") === "1";
-          sessionStorage.setItem("pt-seen", "1");
-        } catch (e) {}
-        var internal = false;
-        try {
-          internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
-        } catch (e) {}
-        var direct = backForward || /[?&]open=/.test(location.search) || reduced || saveData;
-        var project = /\/pages\/[a-z0-9-]+\.html$/.test(location.pathname);
-        var resume = !direct && seen && internal && project;
-        if (direct || (seen && !resume)) {
-          root.classList.add("pt-skip");
-          if (internal && !backForward && !reduced) root.classList.add("pt-arrive");
-          return;
-        }
-        root.classList.add("pt-intro");
-        if (resume) root.classList.add("pt-continue");
-        // pt-continue stays: dropping it mid-animation (a late first paint) would
-        // restart the overlay's timing and replay the entrance.
-        window.__ptEnd = function () {
-          root.classList.remove("pt-intro");
-        };
-        setTimeout(window.__ptEnd, resume ? 1500 : 2300);
+      /* Page-transition boot. Inlined into every page's <head> by
+         scripts/generate-page-transition.js (edit here, then `npm run build`), so
+         it runs before the overlay is parsed.
+      
+         - Marks <html class="js">: styles that hide content until a script
+           reveals it are scoped to it, so nothing stays hidden if scripts fail.
+         - The branded intro (<html class="pt-intro">, about 2s, CSS only) plays
+           once per browsing session: never again on later pages, never for
+           Back/Forward, ?open= links straight to a piece, reduced motion or
+           data saving. It never blocks input; the overlay ignores the pointer.
+         - Arriving at a Project Gallery page from another page of this site
+           afterwards, its overlay holds the number, title and line the leaving
+           page's cover brought in (<html class="pt-intro pt-continue">, ~1.4s).
+         - Arriving at any other page from this site, the page fades in briefly
+           (<html class="pt-arrive">) from the leaving page's cover. */
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        var backForward = nav && nav.type === "back_forward";
+        var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var saveData = navigator.connection && navigator.connection.saveData;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem("pt-seen") === "1";
+          sessionStorage.setItem("pt-seen", "1");
+        } catch (e) {}
+        var internal = false;
+        try {
+          internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+        var direct = backForward || /[?&]open=/.test(location.search) || reduced || saveData;
+        var project = /\/pages\/[a-z0-9-]+\.html$/.test(location.pathname);
+        var resume = !direct && seen && internal && project;
+        if (direct || (seen && !resume)) {
+          root.classList.add("pt-skip");
+          if (internal && !backForward && !reduced) root.classList.add("pt-arrive");
+          return;
+        }
+        root.classList.add("pt-intro");
+        if (resume) root.classList.add("pt-continue");
+        // pt-continue stays: dropping it mid-animation (a late first paint) would
+        // restart the overlay's timing and replay the entrance.
+        window.__ptEnd = function () {
+          root.classList.remove("pt-intro");
+        };
+        setTimeout(window.__ptEnd, resume ? 1500 : 2300);
       })();
     </script>
     <script src="js/page-transition.js?v=7735496f" defer></script>
     <script src="js/motion.js?v=1f77399a" defer></script>
     <!-- PAGE TRANSITION HEAD END -->
-    <script src="data/locales/en.js?v=b1156dbc" defer></script>
+    <script src="data/locales/en.js?v=3a3a7ebb" defer></script>
     <link rel="stylesheet" href="css/style.css?v=3e924b52" />
     <link rel="stylesheet" href="css/search.css?v=0110a132" />
     <script src="js/search.js?v=1d2c1a7c" defer></script>
@@ -325,8 +325,8 @@
     <link rel="stylesheet" href="css/mobile-tabbar.css?v=c558dd68" />
     <link rel="stylesheet" href="css/zoom-resilience.css?v=bc6466e5" />
     <script src="js/zoom-chrome.js?v=fcdd07de" defer></script>
-    <script src="js/gallery-categories-data.js?v=1f527193" defer></script>
-    <script src="js/mobile-gallery-data.js?v=91fb7d82" defer></script>
+    <script src="js/gallery-categories-data.js?v=b3673346" defer></script>
+    <script src="js/mobile-gallery-data.js?v=a2bb9031" defer></script>
     <script src="js/reel-preview.js?v=69dd41b3" defer></script>
     <script src="js/reel-viewer.js?v=f3ed3bd1" defer></script>
     <script src="js/mobile-gallery.js?v=23cbd88c" defer></script>
@@ -337,9 +337,9 @@
     <script src="js/mobile-foundation.js?v=3f6e361e" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async></script>
     <script src="js/script.js?v=16dabef7" defer></script>
-    <script src="js/home-previews.js?v=af0f7eb3" defer></script>
-    <script src="js/gallery-thumbs.js?v=bc1bb293" defer></script>
-    <script src="js/reel-manifest.js?v=1e0dfb21" defer></script>
+    <script src="js/home-previews.js?v=9a084964" defer></script>
+    <script src="js/gallery-thumbs.js?v=4748a45d" defer></script>
+    <script src="js/reel-manifest.js?v=1f8e7a44" defer></script>
     <script src="js/publication-manifest.js?v=794244c9" defer></script>
     <script src="js/publication-meta.js?v=304e89be" defer></script>
     <script src="js/home-visual-pool.js?v=de930035" defer></script>
@@ -562,8 +562,8 @@
           <div class="mobile-gallery-info">
             <p class="mobile-gallery-number">05 / <span data-i18n="category.short-form-video-reels.label">MOTION</span></p>
             <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-05" data-i18n="category.short-form-video-reels.title">Short-Form Video &amp; Reels</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.short-form-video-reels.short">Short vertical videos for social feeds.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.videos" data-i18n-count="54">54 videos</p>
+            <p class="mobile-gallery-description" data-i18n="category.short-form-video-reels.short">Social reels and brand films.</p>
+            <p class="mobile-gallery-count" data-i18n="gallery.count.videos" data-i18n-count="62">62 videos</p>
           </div>
         </a>
       </div>

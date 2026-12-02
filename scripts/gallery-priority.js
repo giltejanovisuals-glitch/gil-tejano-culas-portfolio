@@ -323,21 +323,28 @@ module.exports = {
   "short-form-video-reels": [
     "0904 9.mp4", // cover — presenter in a white shirt at the store entrance
     "MOONI FW20202.3.mp4", // Mooni — "GRWM to sleep"
+    "ETRO LIVING LORE.mp4", // Etro — Living Lore catalogue film, patterned living room
     "0202 (4).mp4", // Metal-Lite — Wanda pendant lights
+    "RIFLESSI NUBOLA.mp4", // Riflessi — Nubola glass lamp (vertical)
     "HOOGA JR1.mp4", // Hooga — Damari dining table and Daxon chairs
+    "BW IMAGE HISTORY.mp4", // BW — brand history film, archive lounge scene
     "1120JUNE-REELS_Dunlopillo-Dr.Flex.mp4", // Dunlopillo — Dr. Flex showroom
+    "ETRO MAKING OF REED.mp4", // Etro — making of the Reed armchair
     "MOONI REEL.mp4", // Mooni — "A day with Mooni"
+    "RIFLESSI STORE BRESCIA.mp4", // Riflessi — Brescia store
     "0904 4 THOMAS.mp4", // Hooga — Thomas sofa
-    "FRW2.mp4", // Dunlopillo — "Ever feel stuck when you sit down?"
+    "ETRO HALO SS27.mp4", // Etro — Halo SS27 runway show (12 min)
     "MYW16.mp4", // smart lighting, "Morning" scene
+    "BW NIMBO.mp4", // BW — Nimbo modular sofa configurator
     "PORTA.mp4", // Porta Mobili — living room
+    "ETRO RETRO MAXIMALISM.mp4", // Etro — Retro Maximalism catalogue film
     "h08129.mp4", // Hooga — Tate armchair
-    "260429 9.mp4", // "Meet Alloy" mattress
-    "HOOGA JR3.mp4", // Hooga × SoFA Design Institute event
+    "RIFLESSI ILLUMINAZIONE.mp4", // Riflessi — lighting production
     "MOONI JULY 1.mp4", // Mooni — "Still can't sleep?"
+    "ETRO MAKING OF ORNAMENTA.mp4", // Etro — making of Ornamenta
+    "BW INSPIRATION.mp4", // BW — craftsman portrait film
     "0624(1).mp4", // BW — sofa and coffee table
     "WALL_MINI_JARDIM_LOOP.mp4", // outdoor wall lights at night
-    "02 HOOGA DEC.mp4", // Hooga — table styling
     "reel2.2.mp4", // hand-drawn chair sketch
     "HOOGA JR2.mp4", // Hooga — "Luxurious" bouclé armchair
     "JUNE-REELS_Dunlopillo-FirmRest.mp4", // Dunlopillo — Firm Rest mattress
@@ -366,7 +373,5 @@ module.exports.hidden = {
     "HOOGA INTRO.mp4", // logo intro bumper (a 26 KB file)
     "HOOGA OUTRO V2.mp4", // logo outro bumper
     "HOOGA UPDATED OUTRO.mp4", // logo outro bumper (duplicate of the above)
-    "DUNLO OUTRO.mp4", // logo and store-address outro bumper
-    "DUNLO UPDATED OUTRO.mp4", // logo outro bumper (duplicate of the above)
   ],
 };

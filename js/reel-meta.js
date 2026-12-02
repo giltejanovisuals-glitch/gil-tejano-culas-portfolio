@@ -67,11 +67,6 @@ window.REEL_META = {
     type: "Product Reel",
     alt: "A collage of a grey sofa with chevron-patterned cushions and close-ups of its upholstery.",
   },
-  "FRW2.mp4": {
-    brand: "Dunlopillo",
-    type: "Product Reel",
-    alt: "A woman sits on a Dunlopillo mattress in a store under the caption “Ever feel stuck when you sit down?”",
-  },
   "MYW16.mp4": {
     title: "Morning",
     type: "Product Reel",
@@ -88,17 +83,6 @@ window.REEL_META = {
     type: "Product Reel",
     alt: "A dark upholstered Tate armchair against a pale grey backdrop beneath the Hooga name.",
   },
-  "260429 9.mp4": {
-    title: "Meet Alloy",
-    type: "Product Reel",
-    alt: "A mattress on an upholstered bed frame with the on-screen line “Meet Alloy: Where Comfort Meets Precision.”",
-  },
-  "HOOGA JR3.mp4": {
-    title: "We Live Design",
-    brand: "Hooga",
-    type: "Event Reel",
-    alt: "An event space with rows of black chairs and a “We Live Design” backdrop, branded Hooga and SoFA Design Institute.",
-  },
   "MOONI JULY 1.mp4": {
     title: "Still Can't Sleep?",
     brand: "Mooni",
@@ -114,11 +98,6 @@ window.REEL_META = {
     title: "Wall Mini Jardim",
     type: "Product Reel",
     alt: "Outdoor wall lights cast soft beams down a dark facade beside a lit window at night.",
-  },
-  "02 HOOGA DEC.mp4": {
-    brand: "Hooga",
-    type: "Styling Reel",
-    alt: "A woman arranges fruit and greenery on a round black dining table in front of a Hooga sign.",
   },
   "reel2.2.mp4": {
     type: "Process Reel",
@@ -174,14 +153,6 @@ window.REEL_META = {
     type: "Showroom Reel",
     alt: "A grey sofa and a marble coffee table in a bright showroom, titled “Radia, The RQ Collection.”",
   },
-  "0202.mp4": {
-    type: "Showroom Reel",
-    alt: "A beige modular sofa and a marble coffee table in a showroom with arched mirrors.",
-  },
-  "0623 (1).mp4": {
-    type: "Showroom Reel",
-    alt: "A woman smiles while presenting a furniture showroom.",
-  },
   "0904  2.mp4": {
     title: "Torino Sofa",
     type: "Product Reel",
@@ -201,20 +172,10 @@ window.REEL_META = {
     type: "Showroom Reel",
     alt: "A woman in a white shirt speaks to camera in a bright showroom.",
   },
-  "2601_2 HOOGA REELS.mp4": {
-    brand: "Hooga",
-    type: "Styling Reel",
-    alt: "A split-screen of a man styling a black console with a desk lamp and branches.",
-  },
   "2601_3 HOOGA REELS.mp4": {
     brand: "Hooga",
     type: "Product Reel",
     alt: "A textured dining chair beside a grey marble tabletop, seen close up.",
-  },
-  "260116_Dunlo_FebContentWeek1.2.mp4": {
-    brand: "Dunlopillo",
-    type: "Lifestyle Reel",
-    alt: "Hands smooth crisp white bedding on a bed.",
   },
   "260116_Hooga_Week1Content1.mp4": {
     brand: "Hooga",
@@ -299,5 +260,103 @@ window.REEL_META = {
     brand: "Porta Mobili",
     type: "Product Reel",
     alt: "A close-up of a green bouclé armchair's curved back.",
+  },
+  // Widescreen brand films (BW, Etro Home Interiors, Riflessi), added 2026-12-01.
+  // Titles come from the product or project names in the source filenames.
+  "BW IMAGE HISTORY.mp4": {
+    title: "Image History",
+    brand: "BW",
+    type: "Brand Film",
+    alt: "An archive scene of guests in a 1960s lounge with colourful upholstered armchairs and a bar.",
+  },
+  "BW NIMBO.mp4": {
+    title: "Nimbo",
+    brand: "BW",
+    type: "Product Film",
+    alt: "Green curved modular sofa pieces arranged on a seamless white floor.",
+  },
+  "BW DARON.mp4": {
+    title: "Daron",
+    brand: "BW",
+    type: "Product Film",
+    alt: "A close-up of a woven, textured upholstered sofa arm.",
+  },
+  "BW INSPIRATION.mp4": {
+    title: "Inspiration",
+    brand: "BW",
+    type: "Brand Film",
+    alt: "A craftsman in a polo shirt embroidered with the BW logo looks down at his work.",
+  },
+  "ETRO LIVING LORE.mp4": {
+    title: "Living Lore",
+    brand: "Etro Home Interiors",
+    type: "Catalogue Film",
+    alt: "A living room with patterned sofas, a pink rug, and a lattice window, styled with Etro textiles.",
+  },
+  "ETRO MAKING OF ORNAMENTA.mp4": {
+    title: "Making of Ornamenta",
+    brand: "Etro Home Interiors",
+    type: "Making-Of Film",
+    alt: "A paisley-upholstered armchair in front of tall embroidered screens in a bare concrete room.",
+  },
+  "ETRO MAKING OF REED.mp4": {
+    title: "Making of Reed",
+    brand: "Etro Home Interiors",
+    type: "Making-Of Film",
+    alt: "A close view of a red floral-embroidered armchair with green piping on a metal frame.",
+  },
+  "ETRO RETRO MAXIMALISM.mp4": {
+    title: "Retro Maximalism",
+    brand: "Etro Home Interiors",
+    type: "Catalogue Film",
+    alt: "Two chairs upholstered in yellow and blue damask in front of round mirrors and flowers.",
+  },
+  "ETRO QUILTANA.mp4": {
+    title: "Quiltana",
+    brand: "Etro Home Interiors",
+    type: "Product Film",
+    alt: "A floral quilted armchair on a low plinth in a dim, panelled room.",
+  },
+  "ETRO HALO SS27.mp4": {
+    title: "Halo SS27",
+    brand: "Etro",
+    type: "Runway Show",
+    alt: "A model in an embroidered pastel gown walks a runway past dried grasses and seated guests.",
+  },
+  "RIFLESSI NUBOLA.mp4": {
+    title: "Nubola",
+    brand: "Riflessi",
+    type: "Product Reel",
+    alt: "A smoky glass globe lamp with a glowing filament bulb against a white wall.",
+  },
+  "RIFLESSI FUORISALONE 2025.mp4": {
+    title: "Fuorisalone 2025",
+    brand: "Riflessi",
+    type: "Event Film",
+    alt: "A dining table and chairs in a street-front showroom window as a tram passes outside.",
+  },
+  "RIFLESSI ILLUMINAZIONE.mp4": {
+    title: "Illuminazione",
+    brand: "Riflessi",
+    type: "Making-Of Film",
+    alt: "Hands assemble a brass lighting fixture with two glowing bulbs.",
+  },
+  "RIFLESSI MADE IN ITALY.mp4": {
+    title: "Made in Italy",
+    brand: "Riflessi",
+    type: "Brand Film",
+    alt: "Ring-shaped pendant lights hang in a showroom under the on-screen words “Lived in Italy.”",
+  },
+  "RIFLESSI STORE BRESCIA.mp4": {
+    title: "Store Brescia",
+    brand: "Riflessi",
+    type: "Showroom Film",
+    alt: "A Riflessi showroom with a dining table, white chairs, a red armchair, and round mirrors.",
+  },
+  "RIFLESSI 2024.mp4": {
+    title: "Riflessi 2024",
+    brand: "Riflessi",
+    type: "Brand Film",
+    alt: "A stone-top dining table with an X-shaped metal base and pots of ornamental grass.",
   },
 };
