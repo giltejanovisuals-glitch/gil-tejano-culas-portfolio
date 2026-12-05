@@ -17,15 +17,15 @@ window.REEL_MANIFEST = [
     "title": "0904 9"
   },
   {
-    "file": "MOONI FW20202.3.mp4",
-    "poster": "MOONI FW20202.3.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/mooni-fw20202-3-jpg-3v26.webp",
-    "duration": 15.98,
-    "preview": "previews/MOONI FW20202.3.mp4",
+    "file": "MOONI JULY 1.mp4",
+    "poster": "MOONI JULY 1.jpg",
+    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/mooni-july-1-jpg-8p5m.webp",
+    "duration": 14.49,
+    "preview": "previews/MOONI JULY 1.mp4",
     "width": 1080,
     "height": 1920,
     "ratio": 0.5625,
-    "title": "Mooni Fw20202.3"
+    "title": "Mooni July 1"
   },
   {
     "file": "ETRO LIVING LORE.mp4",
@@ -37,17 +37,6 @@ window.REEL_MANIFEST = [
     "height": 1080,
     "ratio": 1.7778,
     "title": "Etro Living Lore"
-  },
-  {
-    "file": "0202 (4).mp4",
-    "poster": "0202 (4).jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/0202-4-jpg-2rfs.webp",
-    "duration": 8.01,
-    "preview": "previews/0202 (4).mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "0202 (4)"
   },
   {
     "file": "RIFLESSI NUBOLA.mp4",
@@ -103,17 +92,6 @@ window.REEL_MANIFEST = [
     "height": 1080,
     "ratio": 1.7778,
     "title": "Etro Making Of Reed"
-  },
-  {
-    "file": "MOONI REEL.mp4",
-    "poster": "MOONI REEL.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/mooni-reel-jpg-598f.webp",
-    "duration": 41.89,
-    "preview": "previews/MOONI REEL.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Mooni Reel"
   },
   {
     "file": "RIFLESSI STORE BRESCIA.mp4",
@@ -215,17 +193,6 @@ window.REEL_MANIFEST = [
     "title": "Riflessi Illuminazione"
   },
   {
-    "file": "MOONI JULY 1.mp4",
-    "poster": "MOONI JULY 1.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/mooni-july-1-jpg-8p5m.webp",
-    "duration": 14.49,
-    "preview": "previews/MOONI JULY 1.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Mooni July 1"
-  },
-  {
     "file": "ETRO MAKING OF ORNAMENTA.mp4",
     "poster": "ETRO MAKING OF ORNAMENTA.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/etro-making-of-ornamenta-jpg-6jli.webp",
@@ -248,17 +215,6 @@ window.REEL_MANIFEST = [
     "title": "Bw Inspiration"
   },
   {
-    "file": "0624(1).mp4",
-    "poster": "0624(1).jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/0624-1-jpg-3ek6.webp",
-    "duration": 25.45,
-    "preview": "previews/0624(1).mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "0624(1)"
-  },
-  {
     "file": "WALL_MINI_JARDIM_LOOP.mp4",
     "poster": "WALL_MINI_JARDIM_LOOP.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/wall-mini-jardim-loop-jpg-1gk0.webp",
@@ -270,17 +226,6 @@ window.REEL_MANIFEST = [
     "title": "Wall Mini Jardim Loop"
   },
   {
-    "file": "reel2.2.mp4",
-    "poster": "reel2.2.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/reel2-2-jpg-1g48.webp",
-    "duration": 9.75,
-    "preview": "previews/reel2.2.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Reel2.2"
-  },
-  {
     "file": "HOOGA JR2.mp4",
     "poster": "HOOGA JR2.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/hooga-jr2-jpg-3umc.webp",
@@ -290,17 +235,6 @@ window.REEL_MANIFEST = [
     "height": 1920,
     "ratio": 0.5625,
     "title": "Hooga Jr2"
-  },
-  {
-    "file": "JUNE-REELS_Dunlopillo-FirmRest.mp4",
-    "poster": "JUNE-REELS_Dunlopillo-FirmRest.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/june-reels-dunlopillo-firmrest-jpg-6e26.webp",
-    "duration": 30.05,
-    "preview": "previews/JUNE-REELS_Dunlopillo-FirmRest.mp4",
-    "width": 2160,
-    "height": 3840,
-    "ratio": 0.5625,
-    "title": "June Reels Dunlopillo Firmrest"
   },
   {
     "file": "MOONI JR1.mp4",
@@ -325,17 +259,6 @@ window.REEL_MANIFEST = [
     "title": "0727(1)"
   },
   {
-    "file": "MAY3.mp4",
-    "poster": "MAY3.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/may3-jpg-2guz.webp",
-    "duration": 4.27,
-    "preview": "previews/MAY3.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "May3"
-  },
-  {
     "file": "HOOGA JUL 1.mp4",
     "poster": "HOOGA JUL 1.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/hooga-jul-1-jpg-3wl4.webp",
@@ -356,28 +279,6 @@ window.REEL_MANIFEST = [
     "height": 1920,
     "ratio": 0.5625,
     "title": "0904 6"
-  },
-  {
-    "file": "3.mp4",
-    "poster": "3.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/3-jpg-3ly7.webp",
-    "duration": 19.07,
-    "preview": "previews/3.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "3"
-  },
-  {
-    "file": "6.mp4",
-    "poster": "6.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/6-jpg-3jla.webp",
-    "duration": 16.95,
-    "preview": "previews/6.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "6"
   },
   {
     "file": "9.mp4",
@@ -490,28 +391,6 @@ window.REEL_MANIFEST = [
     "title": "Bw Daron"
   },
   {
-    "file": "DP JR1.mp4",
-    "poster": "DP JR1.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/dp-jr1-jpg-21at.webp",
-    "duration": 27.82,
-    "preview": "previews/DP JR1.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Dp Jr1"
-  },
-  {
-    "file": "DP JR2.mp4",
-    "poster": "DP JR2.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/dp-jr2-jpg-3zbl.webp",
-    "duration": 25.77,
-    "preview": "previews/DP JR2.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Dp Jr2"
-  },
-  {
     "file": "ETRO QUILTANA.mp4",
     "poster": "ETRO QUILTANA.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/etro-quiltana-jpg-1roy.webp",
@@ -534,17 +413,6 @@ window.REEL_MANIFEST = [
     "title": "H08122"
   },
   {
-    "file": "HOOGA JULY 2.mp4",
-    "poster": "HOOGA JULY 2.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/hooga-july-2-jpg-497x.webp",
-    "duration": 23.41,
-    "preview": "previews/HOOGA JULY 2.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Hooga July 2"
-  },
-  {
     "file": "HOOGA JULY 3.mp4",
     "poster": "HOOGA JULY 3.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/hooga-july-3-jpg-367h.webp",
@@ -556,17 +424,6 @@ window.REEL_MANIFEST = [
     "title": "Hooga July 3"
   },
   {
-    "file": "hooga july 4.mp4",
-    "poster": "hooga july 4.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/hooga-july-4-jpg-26w6.webp",
-    "duration": 29.51,
-    "preview": "previews/hooga july 4.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Hooga July 4"
-  },
-  {
     "file": "m0904 1.mp4",
     "poster": "m0904 1.jpg",
     "thumb": "assets/images/gallery-thumbs/short-form-video-reels/m0904-1-jpg-446c.webp",
@@ -576,28 +433,6 @@ window.REEL_MANIFEST = [
     "height": 1920,
     "ratio": 0.5625,
     "title": "M0904 1"
-  },
-  {
-    "file": "m08121.mp4",
-    "poster": "m08121.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/m08121-jpg-2e3s.webp",
-    "duration": 15.05,
-    "preview": "previews/m08121.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "M08121"
-  },
-  {
-    "file": "MAY6.mp4",
-    "poster": "MAY6.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/may6-jpg-25qn.webp",
-    "duration": 23.17,
-    "preview": "previews/MAY6.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "May6"
   },
   {
     "file": "MAY9.mp4",
@@ -620,17 +455,6 @@ window.REEL_MANIFEST = [
     "height": 1920,
     "ratio": 0.5625,
     "title": "Mim Jr1"
-  },
-  {
-    "file": "MOONI.mp4",
-    "poster": "MOONI.jpg",
-    "thumb": "assets/images/gallery-thumbs/short-form-video-reels/mooni-jpg-3o6i.webp",
-    "duration": 36.99,
-    "preview": "previews/MOONI.mp4",
-    "width": 1080,
-    "height": 1920,
-    "ratio": 0.5625,
-    "title": "Mooni"
   },
   {
     "file": "MYW13.mp4",

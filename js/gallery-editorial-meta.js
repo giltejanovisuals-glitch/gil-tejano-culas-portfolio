@@ -224,9 +224,9 @@ window.GALLERY_EDITORIAL_META = {
       year: "2025",
       alt: "A model in white seated on a curved bouclé sofa beside a polished round side table.",
     },
-    "_DSF2269-HDR.webp のコピー.jpg": {
-      type: "Interior Photography",
-      alt: "A wide living room with lounge chairs, a grand piano, and a cove-lit ceiling.",
+    "_DSF2341-HDR.webp のコピー.jpg": {
+      type: "Architectural Photography",
+      alt: "A lit dining pavilion at night, reached by a timber walkway across a dark pond edged with plants.",
     },
     "2.5.png": {
       type: "Product Photography",
@@ -245,9 +245,10 @@ window.GALLERY_EDITORIAL_META = {
       year: "2025",
       alt: "A bright dining room with a marble table, upholstered chairs, pendant lights, and a wall shelving system.",
     },
-    "9.png": {
-      type: "Product Photography",
-      alt: "A rattan hooded lounge chair beside a small side table under two wooden pendant lamps.",
+    "Hooga-IG-CarouselArtboard-6.png": {
+      project: "Hooga",
+      type: "Lifestyle Photography",
+      alt: "A round marble dining table with white blossoms in a glass vase, before a burnt-orange wall of lit shelves.",
     },
     "_DSF2375.webp のコピー.jpg": {
       type: "Interior Photography",

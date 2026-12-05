@@ -7,8 +7,7 @@
  *   load first; js/home-previews.js is the fallback). Each category is
  *   shuffled and drawn round-robin, so all of them show up, and no image
  *   repeats. Every card opens its piece on the category page and, on
- *   hover/focus, names the category; names come from the Project Gallery
- *   panels further down the page.
+ *   hover/focus, names the category using the shared Project Gallery data.
  * - Progress runs 0 → 1 from the section's top reaching the top of the
  *   viewport to its bottom reaching it (framer-motion's
  *   useScroll({ offset: ["start start", "end start"] })).
@@ -49,14 +48,6 @@
     return a;
   };
 
-  const categoryInfo = (id) => {
-    const panel = document.querySelector(`.showcase-panel[data-category="${id}"]`);
-    return {
-      title: panel?.querySelector(".showcase-panel-name")?.textContent.trim() || id,
-      href: panel?.dataset.href || `pages/${id}.html`,
-    };
-  };
-
   // Drawn from every project (js/home-visual-pool.js); the older sampled
   // previews are only a fallback if that file isn't loaded.
   const shown = [];
@@ -81,7 +72,7 @@
 
   // Card labels in the active language (js/i18n.js); English otherwise.
   const I18N = window.i18n;
-  const cardTitle = (id) => (I18N && I18N.has(`category.${id}.title`) ? I18N.t(`category.${id}.title`) : categoryInfo(id).title);
+  const cardTitle = (id) => (I18N && I18N.has(`category.${id}.title`) ? I18N.t(`category.${id}.title`) : window.GALLERY_CATEGORIES?.find((category) => category.id === id)?.title || id);
   const kickerText = () => (I18N ? I18N.t("gallery.title", null, "Project Gallery") : "Project Gallery");
   const cardLabel = (title) => (I18N ? I18N.t("hero.cardLabel", { title }, `${title} — Project Gallery`) : `${title} — Project Gallery`);
   const labelCard = (card) => {
@@ -155,7 +146,7 @@
   };
 
   const makeCard = ({ id, src, href: deepLink, video }) => {
-    const href = deepLink || categoryInfo(id).href;
+    const href = deepLink || `pages/${id}.html`;
     const title = cardTitle(id);
     const card = document.createElement("a");
     card.className = "pc-card";

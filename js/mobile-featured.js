@@ -115,7 +115,7 @@
   const I18N = window.i18n;
   const tr = (key, english) => (I18N && I18N.lang !== 'en' && I18N.has(key) ? I18N.t(key) : english);
   const fmt = (key, vars, english) => (I18N ? I18N.t(key, vars, english) : english);
-  const categoryTitle = (id) => (I18N && I18N.has(`category.${id}.title`) ? I18N.t(`category.${id}.title`) : document.querySelector(`.showcase-panel[data-category="${id}"] .showcase-panel-name`)?.textContent.trim() || id);
+  const categoryTitle = (id) => (I18N && I18N.has(`category.${id}.title`) ? I18N.t(`category.${id}.title`) : window.GALLERY_CATEGORIES?.find((category) => category.id === id)?.title || id);
   // Random picks: the category as the title; a publication's own name (or
   // "Project Gallery") below it.
   const randomText = (slide, field) => {

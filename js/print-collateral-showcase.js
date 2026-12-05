@@ -150,9 +150,15 @@
   // data-featured wins; otherwise the category's hand-picked `featured`
   // list (js/gallery-categories-data.js) names the first photo shown.
   const featuredFile = section.dataset.featured || (category.featured || [])[0];
+  const featuredUrlName = section.hasAttribute("data-collection-surfer") && featuredFile
+    ? encodeURIComponent(featuredFile)
+    : featuredFile;
   const featuredIndex = Math.max(
     0,
-    entries.findIndex((entry) => entry.src.split("/").pop() === featuredFile)
+    entries.findIndex((entry) => {
+      const name = entry.src.split("/").pop();
+      return name === featuredFile || name === featuredUrlName;
+    })
   );
   const ratioOf = (entry) => (entry.width && entry.height ? entry.width / entry.height : entry.ratio || 1);
 
@@ -183,6 +189,13 @@
   // with the stacked media query in css/print-collateral-showcase.css.
   const desktopQuery = window.matchMedia("(min-width: 761px) and (min-height: 680px)");
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const usesSurfer = section.hasAttribute("data-collection-surfer") && typeof window.createCollectionSurfer === "function";
+  const surferQuery = usesSurfer ? window.matchMedia("(min-width: 761px) and (min-height: 481px)") : null;
+  const layoutMode = () => {
+    if (usesSurfer) return "surfer";
+    if (!desktopQuery.matches) return "stacked";
+    return reducedMotionQuery.matches ? "static" : "motion";
+  };
   const root = document.documentElement;
 
   const fileOf = (src) => src.split("/").pop();
@@ -263,6 +276,7 @@
 
   let tiles = []; // by position in `entries`
   let columns = [];
+  let surfer = null;
   let selected = 0;
 
   const tileLabel = (entry, i) => {
@@ -277,7 +291,7 @@
     return t("showcase.play", { label }, `Play ${label}`);
   };
 
-  const createTile = (entry, i, stacked, feed = false) => {
+  const createTile = (entry, i, stacked, feed = false, sizeOverride) => {
     const tile = document.createElement("button");
     tile.type = "button";
     tile.className = "pbc-tile";
@@ -303,11 +317,11 @@
     // it for a landscape visual or the single column, about a sixth of
     // the window in the desktop columns. Originals load only fullscreen.
     const thumb = thumbFor(entry);
-    const sizes = !stacked
+    const sizes = sizeOverride || (!stacked
       ? "17vw"
       : feed && !(ratioOf(entry) >= LANDSCAPE_RATIO && !IS_VIDEO)
         ? "calc(50vw - 25px)"
-        : "calc(100vw - 40px)";
+        : "calc(100vw - 40px)");
     const media = thumb && VARIANTS ? VARIANTS.apply(img, thumb, entry.width, sizes) : img;
     if (media === img) img.src = thumbSrc(entry);
     if (thumb) {
@@ -342,6 +356,7 @@
   // so the selection, scroll positions and any playing video stay as they are.
   I18N?.onChange(() => {
     if (categoryEl && category.title) categoryEl.textContent = categoryTitle();
+    surfer?.relabel((i) => tileLabel(entries[i], i));
     tiles.forEach((tile, i) => {
       if (tile) tile.setAttribute("aria-label", "reelTile" in tile.dataset ? reelTileLabel(entries[i]) : tileLabel(entries[i], i));
     });
@@ -520,7 +535,8 @@
   };
 
   const build = () => {
-    const stacked = !desktopQuery.matches;
+    const layout = layoutMode();
+    const stacked = layout === "stacked";
     const feed = stacked && FEED;
     section.toggleAttribute("data-feed", feed);
     revealObserver?.disconnect();
@@ -528,9 +544,22 @@
     durationObserver?.disconnect();
     durationObserver = null;
     reelPreviews?.clear();
+    surfer?.destroy();
+    surfer = null;
     nearObserver?.disconnect();
     nearObserver = null;
     rail.replaceChildren();
+    if (layout === "surfer") {
+      tiles = [];
+      columns = [];
+      surfer = window.createCollectionSurfer({
+        section, rail, entries, featuredIndex,
+        makeTile: (i, grid) => createTile(entries[i], i, true, true, grid ? "220px" : "(max-width: 760px) 75vw, 33vw"),
+        openAsset: (i, trigger) => lightbox.open(entries[i].flatIndex, trigger),
+        viewer: document.getElementById("lightbox"),
+      });
+      return;
+    }
     tiles = entries.map((entry, i) => createTile(entry, i, stacked, feed));
 
     if (feed && IS_VIDEO) {
@@ -837,7 +866,7 @@
 
     // Phone reels have no preview (the viewer plays them), so nothing is
     // fetched for it; desktop builds it when the layout switches.
-    if (changed && !(IS_VIDEO && FEED && mode === "stacked")) {
+    if (changed && mode !== "surfer" && !(IS_VIDEO && FEED && mode === "stacked")) {
       showPreview(entries[i], autoplay);
       prefetch(i + 1);
       prefetch(i - 1);
@@ -998,6 +1027,10 @@
   };
 
   const measure = () => {
+    if (mode === "surfer") {
+      surfer.measure();
+      return;
+    }
     if (mode === "static") {
       railHeight = rail.clientHeight;
       const max = rail.scrollHeight - railHeight;
@@ -1043,7 +1076,9 @@
         col.tgt = senseOf(col, i) * dir > 0 ? col.travel : 0;
       });
       kick();
-    } else if (mode === "static") rail.scrollTop = dir > 0 ? rail.scrollHeight : 0;
+    } else if (mode === "static") {
+      rail.scrollTop = dir > 0 ? rail.scrollHeight : 0;
+    }
   };
 
   // Bring a thumbnail into view (keyboard focus, lightbox sync) by moving
@@ -1089,8 +1124,13 @@
   };
 
   const applyMode = () => {
-    mode = !desktopQuery.matches ? "stacked" : reducedMotionQuery.matches ? "static" : "motion";
+    mode = layoutMode();
     section.dataset.mode = mode;
+    if (surfer) {
+      root.classList.toggle("pbc-locked", surferQuery.matches);
+      surfer.configure({ desktop: surferQuery.matches, reduced: reducedMotionQuery.matches });
+      return;
+    }
     const locked = mode !== "stacked";
     root.classList.toggle("pbc-locked", locked);
     if (locked) window.scrollTo(0, 0);
@@ -1200,6 +1240,7 @@
   // --- Clicks and keyboard --------------------------------------------------
 
   rail.addEventListener("click", (event) => {
+    if (mode === "surfer") return;
     const tile = event.target.closest(".pbc-tile");
     if (!tile) return;
     const pos = Number(tile.dataset.pos);
@@ -1271,7 +1312,7 @@
     // Leaving a thumbnail (or the gallery) only cancels a pending change:
     // the preview keeps the last item, so it never flickers back.
     rail.addEventListener("pointerover", (event) => {
-      if (event.pointerType === "touch" || mode === "stacked") return;
+      if (event.pointerType === "touch" || mode === "stacked" || mode === "surfer") return;
       const tile = event.target.closest(".pbc-tile");
       if (!tile || tile === hoverTile) return;
       window.clearTimeout(hoverTimer);
@@ -1304,7 +1345,7 @@
   // click isn't keyboard focus and leaves the preview to the click handler.
   rail.addEventListener("focusin", (event) => {
     const tile = event.target.closest(".pbc-tile");
-    if (!tile || mode === "stacked") return;
+    if (!tile || mode === "stacked" || mode === "surfer") return;
     revealTile(tile);
     if (HOVER && focusVisible(tile)) {
       const pos = Number(tile.dataset.pos);
@@ -1335,6 +1376,7 @@
   }
 
   section.addEventListener("keydown", (event) => {
+    if (mode === "surfer") return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const inRail = rail.contains(event.target);
     const inPreview = event.target === frame;
@@ -1378,7 +1420,7 @@
   // With nothing focused, the usual page-scrolling keys drive the gallery,
   // since the locked page itself can't scroll.
   document.addEventListener("keydown", (event) => {
-    if (mode === "stacked" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (mode === "stacked" || mode === "surfer" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target !== document.body && event.target !== root && event.target !== document) return;
     if (document.body.classList.contains("lightbox-open") || document.body.classList.contains("menu-open")) return;
     switch (event.key) {
@@ -1411,7 +1453,7 @@
   const lightboxEl = document.getElementById("lightbox");
   if (!IS_VIDEO && lightboxCurrent && lightboxEl && "MutationObserver" in window) {
     new MutationObserver(() => {
-      if (!lightboxEl.classList.contains("is-open") || (FEED && mode === "stacked")) return;
+      if (!lightboxEl.classList.contains("is-open") || mode === "surfer" || (FEED && mode === "stacked")) return;
       const flat = Number(lightboxCurrent.textContent) - 1;
       const pos = entries.findIndex((entry) => entry.flatIndex === flat);
       if (pos >= 0 && pos !== selected) select(pos, { reveal: mode !== "stacked" });
@@ -1437,16 +1479,24 @@
     columns.forEach((col) => ro.observe(col.el));
   }
 
-  desktopQuery.addEventListener("change", () => {
-    build();
+  const updateLayout = () => {
+    if (surfer) {
+      applyMode();
+      return;
+    }
+    const next = layoutMode();
+    if (next === mode) return;
+    if (next === "stacked" || mode === "stacked" || next === "surfer" || mode === "surfer") build();
     applyMode();
-    if (!activeShot && mode !== "stacked") showPreview(entries[selected]);
-  });
-  reducedMotionQuery.addEventListener("change", applyMode);
+    if (!activeShot && mode !== "stacked" && mode !== "surfer") showPreview(entries[selected]);
+  };
+  desktopQuery.addEventListener("change", updateLayout);
+  reducedMotionQuery.addEventListener("change", updateLayout);
+  surferQuery?.addEventListener("change", updateLayout);
 
   build();
   applyMode();
-  select(featuredIndex, { auto: true });
+  if (!surfer) select(featuredIndex, { auto: true });
 
   // --- Deep link: ?open=<file> ---------------------------------------------
   //
@@ -1473,7 +1523,10 @@
     const query = params.toString();
     history.replaceState(history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
   }
-  if (linkedPos >= 0) {
+  if (linkedPos >= 0 && surfer) {
+    window.returnOnClose?.(document.body, "lightbox-open");
+    surfer.openEntry(linkedPos);
+  } else if (linkedPos >= 0) {
     const stackedFeed = mode === "stacked" && FEED;
     if (!stackedFeed) select(linkedPos, { reveal: mode !== "stacked" });
     if (IS_VIDEO) {
@@ -1500,7 +1553,9 @@
   // (then keeps the "last watched" outline) so the visitor can carry on
   // exploring. Back still returns to the homepage, where they left it.
   const spotPos = spotlight ? entries.findIndex((entry) => decodeFile(fileOf(entry.src)) === spotlight) : -1;
-  if (spotPos >= 0 && linkedPos < 0) {
+  if (spotPos >= 0 && linkedPos < 0 && surfer) {
+    surfer.openEntry(spotPos, true);
+  } else if (spotPos >= 0 && linkedPos < 0) {
     const tile = tiles[spotPos];
     select(spotPos, { reveal: mode !== "stacked" });
     section.classList.add("has-watched");
@@ -1514,6 +1569,8 @@
     if (window.pageTransition) window.pageTransition.whenRevealed(pulse);
     else pulse();
   }
+
+  if (surfer) return;
 
   // --- Featured slideshow ---------------------------------------------------
   //

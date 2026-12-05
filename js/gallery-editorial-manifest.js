@@ -3497,13 +3497,6 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "title": "Dsf2341 Hdr.webp のコピー"
     },
     {
-      "file": "9.png",
-      "width": 1080,
-      "height": 1080,
-      "ratio": 1,
-      "title": "9"
-    },
-    {
       "file": "MW12.1.png",
       "width": 1080,
       "height": 1080,
@@ -3579,13 +3572,6 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "height": 1080,
       "ratio": 1,
       "title": "3"
-    },
-    {
-      "file": "Hooga-IG-CarouselArtboard-1.png",
-      "width": 1080,
-      "height": 1080,
-      "ratio": 1,
-      "title": "Hooga Ig Carouselartboard 1"
     },
     {
       "file": "_DSF2299.webp のコピー.jpg",
@@ -3679,13 +3665,6 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "title": "Hooga Ig Carouselartboard 8"
     },
     {
-      "file": "_DSF2241.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2241.webp のコピー"
-    },
-    {
       "file": "_DSF2338.webp のコピー.jpg",
       "width": 1800,
       "height": 2400,
@@ -3756,13 +3735,6 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "title": "Dsf2394.webp のコピー"
     },
     {
-      "file": "_DSF2257.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2257.webp のコピー"
-    },
-    {
       "file": "_DSF2401.webp のコピー.jpg",
       "width": 2400,
       "height": 1800,
@@ -3812,74 +3784,11 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "title": "Dsf2235.webp のコピー"
     },
     {
-      "file": "_DSF2242.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2242.webp のコピー"
-    },
-    {
-      "file": "_DSF2243.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2243.webp のコピー"
-    },
-    {
-      "file": "_DSF2244.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2244.webp のコピー"
-    },
-    {
       "file": "_DSF2245.webp のコピー.jpg",
       "width": 2400,
       "height": 1800,
       "ratio": 1.3333,
       "title": "Dsf2245.webp のコピー"
-    },
-    {
-      "file": "_DSF2246.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2246.webp のコピー"
-    },
-    {
-      "file": "_DSF2254.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2254.webp のコピー"
-    },
-    {
-      "file": "_DSF2255.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2255.webp のコピー"
-    },
-    {
-      "file": "_DSF2258.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2258.webp のコピー"
-    },
-    {
-      "file": "_DSF2260.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2260.webp のコピー"
-    },
-    {
-      "file": "_DSF2261.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2261.webp のコピー"
     },
     {
       "file": "_DSF2263.webp のコピー.jpg",
@@ -3889,46 +3798,11 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "title": "Dsf2263.webp のコピー"
     },
     {
-      "file": "_DSF2264.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2264.webp のコピー"
-    },
-    {
-      "file": "_DSF2269-HDR.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2269 Hdr.webp のコピー"
-    },
-    {
       "file": "_DSF2278.webp のコピー.jpg",
       "width": 1800,
       "height": 2400,
       "ratio": 0.75,
       "title": "Dsf2278.webp のコピー"
-    },
-    {
-      "file": "_DSF2282.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2282.webp のコピー"
-    },
-    {
-      "file": "_DSF2283.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2283.webp のコピー"
-    },
-    {
-      "file": "_DSF2284.webp のコピー.jpg",
-      "width": 2400,
-      "height": 1800,
-      "ratio": 1.3333,
-      "title": "Dsf2284.webp のコピー"
     },
     {
       "file": "_DSF2301.webp のコピー.jpg",
@@ -4286,13 +4160,6 @@ window.GALLERY_EDITORIAL_MANIFEST = {
       "height": 1350,
       "ratio": 0.8,
       "title": "11.8"
-    },
-    {
-      "file": "Hooga-IG-CarouselArtboard-3.png",
-      "width": 1080,
-      "height": 1080,
-      "ratio": 1,
-      "title": "Hooga Ig Carouselartboard 3"
     },
     {
       "file": "Hooga-IG-CarouselArtboard-4.png",

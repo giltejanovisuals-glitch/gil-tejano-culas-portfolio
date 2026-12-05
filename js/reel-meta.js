@@ -30,19 +30,7 @@
  *   },
  * };
  */
-window.REEL_META = {
-  "MOONI FW20202.3.mp4": {
-    title: "GRWM to Sleep",
-    brand: "Mooni",
-    type: "Lifestyle Reel",
-    alt: "A woman in green loungewear gets ready for bed beside a Mooni mattress in a softly lit bedroom.",
-  },
-  "0202 (4).mp4": {
-    title: "Wanda Pendant Lights",
-    brand: "Metal-Lite",
-    type: "Product Reel",
-    alt: "Clusters of glowing cube-shaped pendant lights hang above a dark showroom.",
-  },
+window.REEL_META = {
   "HOOGA JR1.mp4": {
     title: "Damari Dining Table & Daxon Dining Chair",
     brand: "Hooga",
@@ -54,13 +42,7 @@ window.REEL_META = {
     brand: "Dunlopillo",
     type: "Showroom Reel",
     alt: "A view through an arched doorway into a Dunlopillo bedroom display with a made-up bed.",
-  },
-  "MOONI REEL.mp4": {
-    title: "A Day with Mooni",
-    brand: "Mooni",
-    type: "Lifestyle Reel",
-    alt: "A woman walks toward the SMX Convention Center under the on-screen title “A day with Mooni.”",
-  },
+  },
   "0904 4 THOMAS.mp4": {
     title: "Thomas Sofa",
     brand: "Hooga",
@@ -88,33 +70,18 @@ window.REEL_META = {
     brand: "Mooni",
     type: "Lifestyle Reel",
     alt: "Hands hold a Mooni poster reading “Still can't sleep? This is your sign to replace your mattress.”",
-  },
-  "0624(1).mp4": {
-    brand: "BW",
-    type: "Showroom Reel",
-    alt: "A pale sofa, dried-grass arrangement, and glass coffee table in a dark showroom, with the BW logo on the sofa.",
-  },
+  },
   "WALL_MINI_JARDIM_LOOP.mp4": {
     title: "Wall Mini Jardim",
     type: "Product Reel",
     alt: "Outdoor wall lights cast soft beams down a dark facade beside a lit window at night.",
-  },
-  "reel2.2.mp4": {
-    type: "Process Reel",
-    alt: "A hand sketches a chair design in pencil on paper beside material samples.",
-  },
+  },
   "HOOGA JR2.mp4": {
     title: "Luxurious",
     brand: "Hooga",
     type: "Product Reel",
     alt: "A cream bouclé armchair with a green cushion, captioned “Your home should feel as luxurious as your dreams.”",
-  },
-  "JUNE-REELS_Dunlopillo-FirmRest.mp4": {
-    title: "Firm Rest",
-    brand: "Dunlopillo",
-    type: "Product Reel",
-    alt: "A close view of a Dunlopillo Firm Rest mattress and pillow on a bed.",
-  },
+  },
   "MOONI JR1.mp4": {
     brand: "Mooni",
     type: "Lifestyle Reel",
@@ -123,12 +90,7 @@ window.REEL_META = {
   "0727(1).mp4": {
     type: "Brand Reel",
     alt: "A warm, blurred abstract frame with the line “Beautiful homes don't just begin with furniture.”",
-  },
-  "MAY3.mp4": {
-    brand: "Mooni",
-    type: "Product Reel",
-    alt: "A contoured Mooni pillow resting on a mattress.",
-  },
+  },
   "HOOGA JUL 1.mp4": {
     brand: "Hooga",
     type: "Showroom Reel",
@@ -138,16 +100,7 @@ window.REEL_META = {
     title: "Walden Recliner",
     type: "Product Reel",
     alt: "A collage of a tan leather Walden recliner from several angles.",
-  },
-  "3.mp4": {
-    brand: "Hooga",
-    type: "Product Reel",
-    alt: "A wooden dining table and chair with a woven seat, shown close up beneath the Hooga name.",
-  },
-  "6.mp4": {
-    type: "Product Reel",
-    alt: "A close-up of a cream leather dining chair over a marble-look floor.",
-  },
+  },
   "9.mp4": {
     title: "Radia — The RQ Collection",
     type: "Showroom Reel",
@@ -194,51 +147,21 @@ window.REEL_META = {
     title: "Alloy Mattress",
     type: "Product Reel",
     alt: "An Alloy mattress on a green upholstered bed with a Union Jack cushion.",
-  },
-  "DP JR1.mp4": {
-    brand: "Dunlopillo",
-    type: "Showroom Reel",
-    alt: "The blue Dunlopillo sign on a glass wall at the entrance of a showroom.",
-  },
-  "DP JR2.mp4": {
-    title: "Firm Rest",
-    brand: "Dunlopillo",
-    type: "Product Reel",
-    alt: "A Dunlopillo Firm Rest mattress with a branded pillow and tufted headboard.",
-  },
+  },
   "h08122.mp4": {
     title: "Modern",
     type: "Product Reel",
     alt: "A rounded blue armchair and a small upholstered ottoman on a pale background titled “modern.”",
-  },
-  "HOOGA JULY 2.mp4": {
-    brand: "Hooga",
-    type: "Showroom Reel",
-    alt: "A cream sectional sofa and a marble coffee table in a Hooga showroom with a wooden slat ceiling.",
-  },
+  },
   "HOOGA JULY 3.mp4": {
     brand: "Hooga",
     type: "Product Reel",
     alt: "A textured grey sofa photographed low and close on a glossy showroom floor.",
-  },
-  "hooga july 4.mp4": {
-    brand: "Hooga",
-    type: "Showroom Reel",
-    alt: "Tan leather lounge chairs around a slatted wooden coffee table.",
-  },
+  },
   "m0904 1.mp4": {
     type: "Lifestyle Reel",
     alt: "The glass facade of the SMX Convention Center seen from across the street.",
-  },
-  "m08121.mp4": {
-    title: "How Is Your Mattress?",
-    type: "Lifestyle Reel",
-    alt: "A firmness gauge titled “How is your mattress?” above a woman sleeping on a white pillow.",
-  },
-  "MAY6.mp4": {
-    type: "Product Reel",
-    alt: "A close-up of a mattress cover's embroidered quilting.",
-  },
+  },
   "MAY9.mp4": {
     type: "Product Reel",
     alt: "A close-up of a tan upholstered surface.",
@@ -246,12 +169,7 @@ window.REEL_META = {
   "MIM JR1.mp4": {
     type: "Product Reel",
     alt: "Glowing cube pendant lights hang over a dark showroom lounge.",
-  },
-  "MOONI.mp4": {
-    brand: "Mooni",
-    type: "Lifestyle Reel",
-    alt: "A woman in a green knit set walks through a mall under the caption “POV: You finally…”",
-  },
+  },
   "MYW13.mp4": {
     type: "Showroom Reel",
     alt: "A glass chandelier glows above a dining table in a dark showroom.",

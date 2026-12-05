@@ -55,7 +55,7 @@ window.GALLERY_CATEGORIES = [
     number: "02",
     title: "Social Media Campaigns & Key Visuals",
     intro:
-      "Key visuals and social content for furniture, bedding, and lighting brands, composed for consistent and recognisable feeds.",
+      "Key visuals, event announcements, and Instagram carousels that give furniture, bedding, and lighting campaigns a consistent look.",
     brands: ["Dunlopillo", "Hooga", "Mooni", "Metal-Lite", "Porta Mobili"],
     role: "Key visual design, photo manipulation, and social layouts",
     deliverables: "Key visuals, event announcements, Instagram carousels",
@@ -149,12 +149,12 @@ window.GALLERY_CATEGORIES = [
     // (`npm run build`) after editing so the homepage previews follow.
     featured: [
       "BW 2025 - 02.jpg", // lifestyle — model on sculpted sofa
-      "_DSF2269-HDR.webp のコピー.jpg", // interior — living room and piano
+      "_DSF2341-HDR.webp のコピー.jpg", // environmental — dining pavilion over a pond at night
       "2.5.png", // product — bouclé lounge chair
       "DSCF7388-HDR.jpg", // environmental — residence at dusk
       "8.3.png", // detail — marble-top drawer
       "ENEA-VELVET-NUBOLA-TECHWALL-2025.jpg", // interior — dining and shelving system
-      "9.png", // lifestyle product — rattan lounge chair
+      "Hooga-IG-CarouselArtboard-6.png", // lifestyle — Hooga marble dining table
       "_DSF2375.webp のコピー.jpg", // interior — dining room with orchids
       "3.png", // product — leather sofa
       "_DSF2401.webp のコピー.jpg", // detail — artwork and marimba
@@ -187,20 +187,20 @@ window.GALLERY_CATEGORIES = [
     // itself is set in scripts/gallery-priority.js.
     featured: [
       "0904 9.jpg", // cover — presenter at the store entrance
-      "MOONI FW20202.3.jpg", // Mooni — "GRWM to sleep"
-      "0202 (4).jpg", // Metal-Lite — Wanda pendant lights
-      "HOOGA JR1.jpg", // Hooga — Damari dining table
-      "1120JUNE-REELS_Dunlopillo-Dr.Flex.jpg", // Dunlopillo — Dr. Flex
-      "MOONI REEL.jpg", // Mooni — "A day with Mooni"
-      "0904 4 THOMAS.jpg", // Hooga — Thomas sofa
+      "MOONI JULY 1.jpg", // Mooni — "Still can't sleep?"
+      "ETRO LIVING LORE.jpg", // Etro — Living Lore catalogue film
       "RIFLESSI NUBOLA.jpg", // Riflessi — Nubola glass lamp
+      "HOOGA JR1.jpg", // Hooga — Damari dining table
+      "BW IMAGE HISTORY.jpg", // BW — brand history film
+      "1120JUNE-REELS_Dunlopillo-Dr.Flex.jpg", // Dunlopillo — Dr. Flex
+      "ETRO MAKING OF REED.jpg", // Etro — making of the Reed armchair
+      "0904 4 THOMAS.jpg", // Hooga — Thomas sofa
       "MYW16.jpg", // smart lighting, "Morning"
       "PORTA.jpg", // Porta Mobili — living room
+      "BW NIMBO.jpg", // BW — Nimbo modular sofa
       "h08129.jpg", // Hooga — Tate armchair
-      "MOONI JULY 1.jpg", // Mooni — "Still can't sleep?"
-      "0624(1).jpg", // BW — sofa
+      "MOONI JR1.jpg", // Mooni — "POV: You finally…"
       "WALL_MINI_JARDIM_LOOP.jpg", // outdoor wall lights
-      "reel2.2.jpg", // chair sketch
     ],
   },
 ];

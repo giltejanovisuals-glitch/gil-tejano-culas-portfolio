@@ -276,7 +276,6 @@ module.exports = {
     "DSCF7238.jpg",
     "Hooga-IG-CarouselArtboard-6.png",
     "_DSF2341-HDR.webp のコピー.jpg",
-    "9.png",
     "MW12.1.png",
     "_DSF2375.webp のコピー.jpg",
     "BW 2025 - 02.jpg",
@@ -288,7 +287,6 @@ module.exports = {
     "ENEA-VELVET-NUBOLA-TECHWALL-2025.jpg",
     "MW11.1.png",
     "3.png",
-    "Hooga-IG-CarouselArtboard-1.png",
     "_DSF2299.webp のコピー.jpg",
     "Dunlo-IG-CarouselArtboard-6.png",
     "02.2.png",
@@ -302,7 +300,6 @@ module.exports = {
     "7.7.png",
     "_DSF2311-HDR.webp のコピー.jpg",
     "Hooga-IG-CarouselArtboard-8.png",
-    "_DSF2241.webp のコピー.jpg",
     "_DSF2338.webp のコピー.jpg",
     "_DSF2383.webp のコピー.jpg",
     "_DSF2317-HDR.webp のコピー.jpg",
@@ -313,7 +310,6 @@ module.exports = {
     "10.3.png",
     "Hooga-IG-CarouselArtboard-10.png",
     "_DSF2394.webp のコピー.jpg",
-    "_DSF2257.webp のコピー.jpg",
     "_DSF2401.webp のコピー.jpg",
     "_DSF2281.webp のコピー.jpg",
     "2.png",
@@ -322,15 +318,13 @@ module.exports = {
   // brand repeats, then product, showroom, and lifestyle pieces.
   "short-form-video-reels": [
     "0904 9.mp4", // cover — presenter in a white shirt at the store entrance
-    "MOONI FW20202.3.mp4", // Mooni — "GRWM to sleep"
+    "MOONI JULY 1.mp4", // Mooni — "Still can't sleep?"
     "ETRO LIVING LORE.mp4", // Etro — Living Lore catalogue film, patterned living room
-    "0202 (4).mp4", // Metal-Lite — Wanda pendant lights
     "RIFLESSI NUBOLA.mp4", // Riflessi — Nubola glass lamp (vertical)
     "HOOGA JR1.mp4", // Hooga — Damari dining table and Daxon chairs
     "BW IMAGE HISTORY.mp4", // BW — brand history film, archive lounge scene
     "1120JUNE-REELS_Dunlopillo-Dr.Flex.mp4", // Dunlopillo — Dr. Flex showroom
     "ETRO MAKING OF REED.mp4", // Etro — making of the Reed armchair
-    "MOONI REEL.mp4", // Mooni — "A day with Mooni"
     "RIFLESSI STORE BRESCIA.mp4", // Riflessi — Brescia store
     "0904 4 THOMAS.mp4", // Hooga — Thomas sofa
     "ETRO HALO SS27.mp4", // Etro — Halo SS27 runway show (12 min)
@@ -340,17 +334,12 @@ module.exports = {
     "ETRO RETRO MAXIMALISM.mp4", // Etro — Retro Maximalism catalogue film
     "h08129.mp4", // Hooga — Tate armchair
     "RIFLESSI ILLUMINAZIONE.mp4", // Riflessi — lighting production
-    "MOONI JULY 1.mp4", // Mooni — "Still can't sleep?"
     "ETRO MAKING OF ORNAMENTA.mp4", // Etro — making of Ornamenta
     "BW INSPIRATION.mp4", // BW — craftsman portrait film
-    "0624(1).mp4", // BW — sofa and coffee table
     "WALL_MINI_JARDIM_LOOP.mp4", // outdoor wall lights at night
-    "reel2.2.mp4", // hand-drawn chair sketch
     "HOOGA JR2.mp4", // Hooga — "Luxurious" bouclé armchair
-    "JUNE-REELS_Dunlopillo-FirmRest.mp4", // Dunlopillo — Firm Rest mattress
     "MOONI JR1.mp4", // Mooni — "POV: You finally…"
     "0727(1).mp4", // "Beautiful homes don't just begin with furniture."
-    "MAY3.mp4", // Mooni — pillow
     "HOOGA JUL 1.mp4", // Hooga — marble dining table
     "0904 6.mp4", // Walden recliner
   ],
@@ -371,7 +360,6 @@ module.exports = {
 module.exports.hidden = {
   "short-form-video-reels": [
     "HOOGA INTRO.mp4", // logo intro bumper (a 26 KB file)
-    "HOOGA OUTRO V2.mp4", // logo outro bumper
-    "HOOGA UPDATED OUTRO.mp4", // logo outro bumper (duplicate of the above)
+    "HOOGA UPDATED OUTRO.mp4", // logo outro bumper
   ],
 };

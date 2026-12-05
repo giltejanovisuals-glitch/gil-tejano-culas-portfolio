@@ -1,364 +1,196 @@
 (() => {
-  const panelsRoot = document.querySelector(".showcase-panels");
-  if (!panelsRoot) return;
+  const gallery = document.querySelector(".gallery-coverflow");
+  if (!gallery) return;
 
-  const panels = Array.from(panelsRoot.querySelectorAll(".showcase-panel"));
-  if (!panels.length) return;
-  const mobileQuery = window.matchMedia('(max-width: 760px)');
-  let initialized = false;
-  const initializeDesktop = () => {
-    if (initialized || mobileQuery.matches) return;
-    initialized = true;
+  const stage = gallery.querySelector(".gallery-coverflow-stage");
+  const cards = [...stage.querySelectorAll(".gallery-coverflow-card")];
+  const covers = cards.map((card) => card.querySelector("picture img"));
+  const visuals = cards.map((card) => card.querySelector(".gallery-coverflow-visuals"));
+  const selectors = cards.map((card) => card.querySelector(".gallery-coverflow-card-select"));
+  const openLinks = cards.map((card) => card.querySelector(".gallery-coverflow-card-open"));
+  const captions = [...gallery.querySelectorAll(".gallery-coverflow-caption")];
+  const links = captions.map((caption) => caption.querySelector("a"));
+  const controls = gallery.querySelector(".gallery-coverflow-controls");
+  const dots = [...controls.querySelectorAll(".gallery-coverflow-dot")];
+  const status = gallery.querySelector(".gallery-coverflow-status");
+  const total = cards.length;
+  const wrap = (index) => (index + total) % total;
+  const midpoint = Math.floor(total / 2);
+  let active = 0;
 
-    const desktopQuery = window.matchMedia("(min-width: 900px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reelPreviews = window.createReelPreviews?.();
+  const crossfadeTime = 420;
+  let stageVisible = false;
+  let pageRevealed = false;
+  let preview = null;
 
-    // --- Accordion state (used below the 900px desktop breakpoint) ---
-    const setExpanded = (panel, expanded) => {
-      panel.classList.toggle("is-expanded", expanded);
-      panel
-        .querySelector(".showcase-panel-trigger")
-        ?.setAttribute("aria-expanded", String(expanded));
-    };
+  function playPreviewFrame(session) {
+    const reel = session.current.querySelector(".gallery-coverflow-reel");
+    if (reel) reelPreviews?.add(reel, reel.dataset.previewVideo);
+    session.timer = window.setTimeout(() => advancePreview(session), reel ? 3000 : 1800);
+  }
 
-    const collapseAll = () => panels.forEach((panel) => setExpanded(panel, false));
+  async function advancePreview(session) {
+    const frames = session.frames;
+    const currentIndex = frames.indexOf(session.current);
+    const next = frames[(currentIndex + 1) % frames.length];
+    if (next === session.current) return;
 
-    // Through the page transition (js/page-transition.js) when it's there.
-    const open = (href) => {
-      if (window.pageTransition) window.pageTransition.go(href);
-      else window.location.href = href;
-    };
-
-    // Keep the first category open by default, but only in accordion mode —
-    // .is-expanded's visual effect (summary fade-in) isn't width-gated in
-    // CSS, since it's shared with the desktop :hover/:focus-within reveal,
-    // so it must never be set on desktop or panel 1 shows its summary at
-    // rest while the other four don't.
-    const applyDefaultExpansion = () => {
-      if (desktopQuery.matches) {
-        collapseAll();
-      } else if (!panels.some((panel) => panel.classList.contains("is-expanded"))) {
-        setExpanded(panels[0], true);
+    const image = next.querySelector("img");
+    if (!image.hasAttribute("src")) image.src = image.dataset.src;
+    try {
+      await image.decode();
+    } catch {
+      if (preview === session) {
+        frames.splice(frames.indexOf(next), 1);
+        advancePreview(session);
       }
-    };
+      return;
+    }
+    if (preview !== session) return;
 
-    applyDefaultExpansion();
-    desktopQuery.addEventListener("change", applyDefaultExpansion);
+    // Keep the outgoing frame opaque while the decoded image fades over it.
+    const outgoing = session.current;
+    outgoing.classList.remove("is-front");
+    outgoing.setAttribute("aria-hidden", "true");
+    next.classList.add("is-visible", "is-front");
+    next.removeAttribute("aria-hidden");
+    session.current = next;
+    session.timer = window.setTimeout(() => {
+      outgoing.classList.remove("is-visible");
+      reelPreviews?.clear();
+      playPreviewFrame(session);
+    }, crossfadeTime);
+  }
 
-    // --- Click behavior ---
-    // Desktop (>=900px): hover/focus already drives the visual expand via
-    // CSS; a click anywhere on the panel navigates immediately, keeping the
-    // whole expanded panel clickable.
-    // Below 900px: there's no separate CTA, so the panel itself is the
-    // accordion header — tapping a collapsed panel opens it (revealing the
-    // summary); tapping it again while already open navigates.
-    panels.forEach((panel) => {
-      panel.addEventListener("click", (event) => {
-        if (desktopQuery.matches) {
-          const href = panel.dataset.href;
-          if (href) open(href);
-          return;
-        }
+  function updatePreview() {
+    const next = stageVisible && pageRevealed && !document.hidden && !reducedMotion.matches ? visuals[active] : null;
+    if (next === (preview?.visuals ?? null)) return;
 
-        if (!event.target.closest(".showcase-panel-trigger")) return;
-
-        const alreadyOpen = panel.classList.contains("is-expanded");
-        if (alreadyOpen) {
-          const href = panel.dataset.href;
-          if (href) open(href);
-          return;
-        }
-
-        event.preventDefault();
-        collapseAll();
-        setExpanded(panel, true);
+    if (preview) {
+      window.clearTimeout(preview.timer);
+      reelPreviews?.clear();
+      preview.visuals.querySelectorAll(".gallery-coverflow-frame").forEach((frame, index) => {
+        frame.classList.toggle("is-visible", index === 0);
+        frame.classList.toggle("is-front", index === 0);
+        if (index === 0) frame.removeAttribute("aria-hidden");
+        else frame.setAttribute("aria-hidden", "true");
       });
+    }
+
+    preview = null;
+    if (!next) return;
+    const frames = [...next.querySelectorAll(".gallery-coverflow-frame")];
+    preview = { visuals: next, frames, current: frames[0] };
+    playPreviewFrame(preview);
+  }
+
+  covers.forEach((image, i) => {
+    const setArtwork = () => {
+      if (!image.currentSrc || !image.naturalWidth) return;
+      const artwork = `url(${JSON.stringify(image.currentSrc)})`;
+      cards[i].style.setProperty("--card-art", artwork);
+      if (i === active) stage.style.setProperty("--gallery-art", artwork);
+    };
+    image.addEventListener("load", setArtwork);
+    setArtwork();
+  });
+
+  function select(index, announce = true) {
+    const focused = document.activeElement;
+    const previous = active;
+    active = wrap(index);
+
+    cards.forEach((card, i) => {
+      const offset = wrap(i - active + midpoint) - midpoint;
+      const current = offset === 0;
+      // Re-enter on the other side without sweeping across the center card.
+      card.classList.toggle("is-crossing", Number(card.dataset.offset) * offset < 0);
+      card.dataset.offset = String(offset);
+      visuals[i].setAttribute("aria-hidden", String(!current));
+      selectors[i].hidden = current;
+      openLinks[i].hidden = !current;
+      captions[i].classList.toggle("is-current", current);
+      captions[i].inert = !current;
+      dots[i].tabIndex = current ? 0 : -1;
+      if (current) dots[i].setAttribute("aria-current", "true");
+      else dots[i].removeAttribute("aria-current");
     });
 
-    // --- Preview images & hover slideshow ---
-    // Each panel draws only from its own category's previews (generated by
-    // scripts/generate-home-previews.js into js/home-previews.js). At rest it
-    // shows its strongest visual — the first of its hand-picked `featured`
-    // list (js/gallery-categories-data.js), else the build's first preview.
-    // While a mouse hovers it or keyboard focus is inside it, it crossfades
-    // through that image and the next two, in order, and pauses on whatever
-    // is showing when the pointer or focus leaves. The reels panel plays
-    // random reel clips instead (createReelHover below). Touch devices and
-    // reduced-motion users only ever get the static image.
-    const previews = window.HOME_GALLERY_PREVIEWS || {};
-    const curated = new Set(
-      (window.GALLERY_CATEGORIES || []).filter((c) => c.featured && c.featured.length).map((c) => c.id)
-    );
-    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const SLIDE_MIN_MS = 800;
-    const SLIDE_MAX_MS = 1200;
+    stage.style.setProperty("--gallery-art", cards[active].style.getPropertyValue("--card-art"));
+    updatePreview();
+    if (announce && previous !== active) {
+      // Keep focus in the same set of controls when its current item changes.
+      if (focused === links[previous]) links[active].focus({ preventScroll: true });
+      else if (focused === openLinks[previous]) openLinks[active].focus({ preventScroll: true });
+      else if (dots.includes(focused) || selectors.includes(focused)) dots[active].focus({ preventScroll: true });
+      else status.textContent = dots[active].getAttribute("aria-label");
+    }
+  }
 
-    const encodeAssetPath = (assetPath) => String(assetPath).split("/").map(encodeURIComponent).join("/");
+  select(0, false);
+  gallery.classList.add("is-ready");
+  controls.hidden = false;
 
-    // --- Reels panel: random clips on hover ---
-    // Instead of crossfading stills, the Short-Form Video & Reels panel plays
-    // a few seconds of a random reel, then crossfades to another, for as
-    // long as it's hovered or focused. It uses each reel's light preview
-    // clip (scripts/make-reel-previews.js), starting at a random point, and
-    // never repeats a reel until every one has played. On leave the clips
-    // fade out over the static cover and are unloaded. Skipped, leaving the
-    // still, on touch, reduced motion, reduced data, Save-Data or 2G.
-    const REEL_CLIP_MS = 3200;
-    const REEL_FADE_MS = 700;
-    const reducedDataQuery = window.matchMedia("(prefers-reduced-data: reduce)");
-    const shuffle = (list) => {
-      const a = list.slice();
-      for (let i = a.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-    const lightDataOnly = () => {
-      const connection = navigator.connection;
-      return reducedDataQuery.matches || Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType || "");
-    };
-    // Resolves on `type`; rejects on an error or a stall past `ms`.
-    const waitFor = (video, type, ms = 5000) =>
-      new Promise((resolve, reject) => {
-        let timeout = 0;
-        const cleanup = () => {
-          window.clearTimeout(timeout);
-          video.removeEventListener(type, done);
-          video.removeEventListener("error", fail);
-        };
-        const done = () => {
-          cleanup();
-          resolve();
-        };
-        const fail = () => {
-          cleanup();
-          reject(new Error("video failed"));
-        };
-        timeout = window.setTimeout(fail, ms);
-        video.addEventListener(type, done);
-        video.addEventListener("error", fail);
-      });
-
-    const createReelHover = (media, overlay) => {
-      const clips = (window.REEL_MANIFEST || [])
-        .filter((reel) => reel.preview)
-        .map((reel) => `assets/videos/short-form-reels/${encodeAssetPath(reel.preview)}`);
-      if (clips.length < 1) return null;
-
-      const videos = [0, 1].map(() => {
-        const video = document.createElement("video");
-        video.className = "showcase-panel-img showcase-panel-video";
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-        video.loop = true;
-        video.preload = "none";
-        video.disablePictureInPicture = true;
-        video.setAttribute("muted", "");
-        video.setAttribute("playsinline", "");
-        video.setAttribute("aria-hidden", "true");
-        video.tabIndex = -1;
-        media.insertBefore(video, overlay);
-        return video;
-      });
-
-      let queue = [];
-      let last = "";
-      let front = -1; // index of the visible video; -1 while the still shows
-      let running = false;
-      let session = 0;
-      let timer = 0;
-      let failures = 0;
-
-      const nextClip = () => {
-        if (!queue.length) {
-          queue = shuffle(clips);
-          // Don't replay the clip that just ended at the start of a new round.
-          if (queue.length > 1 && queue[queue.length - 1] === last) queue.unshift(queue.pop());
-        }
-        last = queue.pop();
-        return last;
-      };
-
-      const unload = (video) => {
-        video.pause();
-        video.preload = "none";
-        video.removeAttribute("src");
-        video.load();
-      };
-
-      async function showNext() {
-        const current = session;
-        const back = videos[front === 0 ? 1 : 0];
-        // Nothing downloads until a clip is actually wanted (preload "none"
-        // at rest); from here it loads straight away.
-        back.preload = "auto";
-        back.src = nextClip();
-        try {
-          await waitFor(back, "loadedmetadata");
-          if (!running || current !== session) return;
-          // A random moment of the clip, leaving room to play through.
-          const room = (back.duration || 0) - REEL_CLIP_MS / 1000;
-          if (room > 0.5) back.currentTime = Math.random() * room;
-          await back.play();
-        } catch {
-          if (running && current === session) {
-            failures += 1;
-            if (failures < 4) timer = window.setTimeout(showNext, 300);
-          }
-          return;
-        }
-        if (!running || current !== session) {
-          unload(back);
-          return;
-        }
-        failures = 0;
-        back.classList.add("is-active");
-        if (front >= 0) {
-          const old = videos[front];
-          old.classList.remove("is-active");
-          window.setTimeout(() => {
-            if (!old.classList.contains("is-active")) unload(old);
-          }, REEL_FADE_MS);
-        }
-        front = videos.indexOf(back);
-        timer = window.setTimeout(showNext, REEL_CLIP_MS);
-      }
-
-      const start = () => {
-        if (running || mobileQuery.matches || reducedMotionQuery.matches || !hoverQuery.matches || lightDataOnly()) return;
-        running = true;
-        session += 1;
-        failures = 0;
-        showNext();
-      };
-
-      const stop = () => {
-        if (!running) return;
-        running = false;
-        session += 1;
-        window.clearTimeout(timer);
-        const ending = session;
-        videos.forEach((video) => video.classList.remove("is-active"));
-        front = -1;
-        window.setTimeout(() => {
-          if (!running && ending === session) videos.forEach(unload);
-        }, REEL_FADE_MS);
-      };
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stop();
-      });
-
-      return { start, stop };
-    };
-
-
-    panels.forEach((panel) => {
-      const media = panel.querySelector(".showcase-panel-media");
-      const sources = (previews[panel.dataset.category] || []).map(encodeAssetPath);
-      // The category's strongest visual first (its curated `featured`
-      // order, else the build's order), then two more: the preview cycles
-      // through at most three images.
-      const order = (curated.has(panel.dataset.category) ? sources : sources.slice()).slice(0, 3);
-      if (!media || !order.length) return;
-
-      const overlay = media.querySelector(".showcase-panel-overlay");
-      const layers = [0, 1].map(() => {
-        const img = document.createElement("img");
-        img.className = "showcase-panel-img";
-        img.alt = "";
-        img.decoding = "async";
-        media.insertBefore(img, overlay);
-        return img;
-      });
-
-      // order[0] is the static pick; the second layer stays empty
-      // until the slideshow needs it.
-      let front = 0;
-      let position = 0;
-      layers[0].loading = "lazy";
-      layers[0].src = order[0];
-      layers[0].classList.add("is-active");
-      layers[0].addEventListener("error", () => layers[0].classList.remove("is-active"), { once: true });
-
-      let running = false;
-      let timer = 0;
-      // Bumped on every start so a decode still in flight from an earlier
-      // hover can't resume after a quick leave/re-enter and double the loop.
-      let session = 0;
-
-      const nextIndex = () => (position + 1) % order.length;
-
-      // Warms the cache for just the upcoming image — never the whole set.
-      const preloadNext = () => {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = order[nextIndex()];
-      };
-
-      const schedule = () => {
-        timer = window.setTimeout(advance, SLIDE_MIN_MS + Math.random() * (SLIDE_MAX_MS - SLIDE_MIN_MS));
-      };
-
-      async function advance() {
-        const current = session;
-        const index = nextIndex();
-        const back = layers[1 - front];
-        if (back.getAttribute("src") !== order[index]) back.src = order[index];
-
-        try {
-          await back.decode();
-        } catch {
-          // Broken file: drop it from the rotation and carry on.
-          order.splice(index, 1);
-          if (index < position) position -= 1;
-          if (running && current === session && order.length > 1) schedule();
-          return;
-        }
-        if (!running || current !== session) return;
-
-        back.classList.add("is-active");
-        layers[front].classList.remove("is-active");
-        front = 1 - front;
-        position = index;
-        preloadNext();
-        schedule();
-      }
-
-      const start = () => {
-        if (running || order.length < 2 || mobileQuery.matches || reducedMotionQuery.matches || !hoverQuery.matches) return;
-        running = true;
-        session += 1;
-        preloadNext();
-        schedule();
-      };
-
-      const stop = () => {
-        running = false;
-        window.clearTimeout(timer);
-      };
-
-      // The reels panel plays clips instead of the still slideshow.
-      const hover =
-        (panel.dataset.category === "short-form-video-reels" && createReelHover(media, overlay)) || { start, stop };
-
-      panel.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") hover.start();
-      });
-      panel.addEventListener("pointerleave", () => {
-        if (!panel.contains(document.activeElement)) hover.stop();
-      });
-      // Keyboard focus previews the same way; it pauses once focus leaves.
-      panel.addEventListener("focusin", hover.start);
-      panel.addEventListener("focusout", (event) => {
-        if (!panel.contains(event.relatedTarget) && !panel.matches(":hover")) hover.stop();
-      });
-      reducedMotionQuery.addEventListener("change", hover.stop);
-      mobileQuery.addEventListener("change", hover.stop);
-    });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      stageVisible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+      updatePreview();
+    }, { threshold: 0.5 }).observe(stage);
+  }
+  const revealPreviews = () => {
+    pageRevealed = true;
+    updatePreview();
   };
-  initializeDesktop();
-  mobileQuery.addEventListener('change', initializeDesktop);
+  if (window.pageTransition) window.pageTransition.whenRevealed(revealPreviews);
+  else revealPreviews();
+  reducedMotion.addEventListener("change", updatePreview);
+  document.addEventListener("visibilitychange", updatePreview);
+
+  controls.querySelectorAll("[data-gallery-step]").forEach((button) => {
+    button.addEventListener("click", () => select(active + Number(button.dataset.galleryStep)));
+  });
+  dots.forEach((dot, i) => dot.addEventListener("click", () => select(i)));
+  selectors.forEach((button, i) => button.addEventListener("click", () => select(i)));
+
+  gallery.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    if (!event.repeat) select(active + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+
+  let gesture = null;
+  let suppressClick = false;
+  stage.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    if (event.pointerType === "mouse") return;
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  stage.addEventListener("pointercancel", (event) => {
+    if (gesture?.id === event.pointerId) gesture = null;
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    gesture = null;
+    suppressClick = Math.hypot(dx, dy) > 12;
+    if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      select(active + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("click", (event) => {
+    if (suppressClick && event.detail > 0) {
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
+  document.addEventListener("i18n:change", () => {
+    status.textContent = "";
+  });
 })();

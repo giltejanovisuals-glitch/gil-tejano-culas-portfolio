@@ -45,308 +45,306 @@
         }
       })();
     </script>
-    <script src="js/media-fallback.js?v=07b60ab4" defer></script>
-    <script src="js/overlay-history.js?v=85b78645" defer></script>
-    <script src="js/i18n.js?v=e689f26e"></script>
-    <link rel="stylesheet" href="css/i18n.css?v=904241a0" />
+    <script src="js/media-fallback.js?v=1681e900" defer></script>
+    <script src="js/overlay-history.js?v=455d5db0" defer></script>
+    <script src="js/i18n.js?v=d0d175ad"></script>
+    <link rel="stylesheet" href="css/i18n.css?v=198f0123" />
     <!-- PAGE TRANSITION HEAD START -->
     <link rel="preload" as="image" href="assets/icons/logo.png?v=2" crossorigin />
     <style>
-      /* Welcome / page-transition overlay. Inlined into every page's <head> by
-         scripts/generate-page-transition.js (edit here, then `npm run build`), so
-         it paints with the first frame: no flash of the page before it. CSS alone
-         plays and removes it (pt-out ends hidden), so it can never stick, even
-         without scripts. It never takes the pointer and nothing waits on images:
-         the whole sequence is 2200ms — mark, title and teal line settle by
-         ~600ms, hold until 1800ms, then the overlay fades over 400ms. The boot
-         script skips it after the first page of a browsing session. */
-      .pt-overlay,
-      .pt-cover {
-        --pt-bg: #f2f0ea;
-        --pt-text: #151515;
-        --pt-muted: #66645f;
-        --pt-accent: #0f4c4c;
-        --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
-        position: fixed;
-        inset: 0;
-        z-index: 2147483000;
-        background: var(--pt-bg);
-        color: var(--pt-text);
-        pointer-events: none;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) .pt-overlay,
-        :root:not([data-theme="light"]) .pt-cover {
-          --pt-bg: #171b1c;
-          --pt-text: #f2f0ea;
-          --pt-muted: #b8c1bd;
-          --pt-accent: #60a899;
-        }
-      }
-      :root[data-theme="dark"] .pt-overlay,
-      :root[data-theme="dark"] .pt-cover {
-        --pt-bg: #171b1c;
-        --pt-text: #f2f0ea;
-        --pt-muted: #b8c1bd;
-        --pt-accent: #60a899;
-      }
-      .pt-overlay,
-      .pt-cover {
-        display: grid;
-        height: 100vh;
-        height: 100dvh;
-        place-items: center;
-        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-        text-align: center;
-      }
-      .pt-overlay {
-        animation: pt-out 400ms var(--pt-ease) 1800ms forwards;
-      }
-      .pt-skip .pt-overlay {
-        display: none;
-      }
-      /* Arriving at a project page from another page of the site (pt-continue):
-         the leaving page's cover already brought in the number, title and line,
-         so the overlay holds them as they are (no second entrance) for 1000ms,
-         then fades over 400ms. */
-      .pt-continue .pt-overlay {
-        animation-delay: 1000ms;
-      }
-      .pt-continue .pt-overlay .pt-number,
-      .pt-continue .pt-overlay .pt-title,
-      .pt-continue .pt-overlay .pt-line {
-        animation: none;
-      }
-      .pt-continue .pt-overlay .pt-line {
-        transform: none;
-      }
-      .pt-inner {
-        display: flex;
-        max-width: 34rem;
-        flex-direction: column;
-        align-items: center;
-      }
-      .pt-mark {
-        display: block;
-        width: clamp(48px, 13vw, 68px);
-        aspect-ratio: 304 / 180;
-        margin-bottom: clamp(18px, 3vh, 26px);
-        background: var(--pt-accent);
-        -webkit-mask: var(--pt-logo) center / contain no-repeat;
-        mask: var(--pt-logo) center / contain no-repeat;
-        animation: pt-fade 300ms var(--pt-ease) both;
-      }
-      .pt-number {
-        margin: 0 0 clamp(12px, 2.4vh, 18px);
-        color: var(--pt-accent);
-        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
-        font-size: clamp(0.78rem, 2.6vw, 0.9rem);
-        font-weight: 500;
-        letter-spacing: 0.24em;
-        font-variant-numeric: tabular-nums;
-        animation: pt-rise 350ms var(--pt-ease) both;
-      }
-      .pt-title {
-        margin: 0;
-        color: var(--pt-text);
-        font-family: var(--font-headline, "Helvetica Neue", Arial, sans-serif);
-        font-size: clamp(1.05rem, 4.6vw, 1.6rem);
-        font-weight: 400;
-        line-height: 1.25;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        text-wrap: balance;
-        animation: pt-rise 380ms var(--pt-ease) 80ms both;
-      }
-      .pt-title-home {
-        white-space: nowrap;
-      }
-      .pt-title-project {
-        max-width: 22ch;
-        font-size: clamp(1.15rem, 5.2vw, 2rem);
-        letter-spacing: 0.14em;
-      }
-      .pt-sub {
-        margin: 10px 0 0;
-        color: var(--pt-muted);
-        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
-        font-size: clamp(0.72rem, 2.9vw, 0.85rem);
-        line-height: 1.5;
-        letter-spacing: 0.04em;
-        animation: pt-rise 380ms var(--pt-ease) 150ms both;
-      }
-      .pt-sub span {
-        white-space: nowrap;
-      }
-      .pt-line {
-        display: block;
-        width: clamp(56px, 18vw, 120px);
-        height: 1px;
-        margin-top: clamp(18px, 3vh, 24px);
-        background: var(--pt-accent);
-        transform: scaleX(0);
-        animation: pt-line 420ms var(--pt-ease) 180ms both;
-      }
-      @keyframes pt-fade {
-        from { opacity: 0; transform: scale(0.96); }
-        to { opacity: 1; transform: none; }
-      }
-      @keyframes pt-rise {
-        from { opacity: 0; transform: translate3d(0, 10px, 0); }
-        to { opacity: 1; transform: none; }
-      }
-      @keyframes pt-line {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
-      @keyframes pt-out {
-        to { opacity: 0; visibility: hidden; }
-      }
-      /* Leaving for another page: a cover in the page color fades in over the
-         current one (200ms) — with the project's number, title and teal line
-         rising when the link opens a Project Gallery category, which that page's
-         overlay then holds (pt-continue) — or the next page fades in from the
-         same color (pt-arrive, 280ms). */
-      .pt-cover {
-        opacity: 0;
-        transition: opacity 200ms var(--pt-ease);
-      }
-      .pt-cover.is-visible {
-        opacity: 1;
-      }
-      .pt-cover .pt-number,
-      .pt-cover .pt-title,
-      .pt-cover .pt-line {
-        animation: none;
-        opacity: 0;
-        transform: translate3d(0, 8px, 0);
-        transition: opacity 200ms var(--pt-ease) 40ms, transform 200ms var(--pt-ease) 40ms;
-      }
-      .pt-cover .pt-line {
-        transform: scaleX(0);
-      }
-      .pt-cover.is-visible .pt-number,
-      .pt-cover.is-visible .pt-title,
-      .pt-cover.is-visible .pt-line {
-        opacity: 1;
-        transform: none;
-      }
-      :root.pt-arrive body {
-        animation: pt-arrive 280ms var(--pt-ease) both;
-      }
-      @keyframes pt-arrive {
-        from { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .pt-overlay {
-          display: none;
-        }
-        .pt-cover,
-        .pt-cover * {
-          transition: none;
-        }
-        :root.pt-arrive body {
-          animation: none;
-        }
+      /* Welcome / page-transition overlay. Inlined into every page's <head> by
+         scripts/generate-page-transition.js (edit here, then `npm run build`), so
+         it paints with the first frame: no flash of the page before it. CSS alone
+         plays and removes it (pt-out ends hidden), so it can never stick, even
+         without scripts. It never takes the pointer and nothing waits on images:
+         the whole sequence is 2200ms — mark, title and teal line settle by
+         ~600ms, hold until 1800ms, then the overlay fades over 400ms. The boot
+         script skips it after the first page of a browsing session. */
+      .pt-overlay,
+      .pt-cover {
+        --pt-bg: #f2f0ea;
+        --pt-text: #151515;
+        --pt-muted: #66645f;
+        --pt-accent: #0f4c4c;
+        --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        background: var(--pt-bg);
+        color: var(--pt-text);
+        pointer-events: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .pt-overlay,
+        :root:not([data-theme="light"]) .pt-cover {
+          --pt-bg: #171b1c;
+          --pt-text: #f2f0ea;
+          --pt-muted: #b8c1bd;
+          --pt-accent: #60a899;
+        }
+      }
+      :root[data-theme="dark"] .pt-overlay,
+      :root[data-theme="dark"] .pt-cover {
+        --pt-bg: #171b1c;
+        --pt-text: #f2f0ea;
+        --pt-muted: #b8c1bd;
+        --pt-accent: #60a899;
+      }
+      .pt-overlay,
+      .pt-cover {
+        display: grid;
+        height: 100vh;
+        height: 100dvh;
+        place-items: center;
+        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        text-align: center;
+      }
+      .pt-overlay {
+        animation: pt-out 400ms var(--pt-ease) 1800ms forwards;
+      }
+      .pt-skip .pt-overlay {
+        display: none;
+      }
+      /* Arriving at a project page from another page of the site (pt-continue):
+         the leaving page's cover already brought in the number, title and line,
+         so the overlay holds them as they are (no second entrance) for 1000ms,
+         then fades over 400ms. */
+      .pt-continue .pt-overlay {
+        animation-delay: 1000ms;
+      }
+      .pt-continue .pt-overlay .pt-number,
+      .pt-continue .pt-overlay .pt-title,
+      .pt-continue .pt-overlay .pt-line {
+        animation: none;
+      }
+      .pt-continue .pt-overlay .pt-line {
+        transform: none;
+      }
+      .pt-inner {
+        display: flex;
+        max-width: 34rem;
+        flex-direction: column;
+        align-items: center;
+      }
+      .pt-mark {
+        display: block;
+        width: clamp(48px, 13vw, 68px);
+        aspect-ratio: 304 / 180;
+        margin-bottom: clamp(18px, 3vh, 26px);
+        background: var(--pt-accent);
+        -webkit-mask: var(--pt-logo) center / contain no-repeat;
+        mask: var(--pt-logo) center / contain no-repeat;
+        animation: pt-fade 300ms var(--pt-ease) both;
+      }
+      .pt-number {
+        margin: 0 0 clamp(12px, 2.4vh, 18px);
+        color: var(--pt-accent);
+        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
+        font-size: clamp(0.78rem, 2.6vw, 0.9rem);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        font-variant-numeric: tabular-nums;
+        animation: pt-rise 350ms var(--pt-ease) both;
+      }
+      .pt-title {
+        margin: 0;
+        color: var(--pt-text);
+        font-family: var(--font-headline, "Helvetica Neue", Arial, sans-serif);
+        font-size: clamp(1.05rem, 4.6vw, 1.6rem);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-wrap: balance;
+        animation: pt-rise 380ms var(--pt-ease) 80ms both;
+      }
+      .pt-title-home {
+        white-space: nowrap;
+      }
+      .pt-title-project {
+        max-width: 22ch;
+        font-size: clamp(1.15rem, 5.2vw, 2rem);
+        letter-spacing: 0.14em;
+      }
+      .pt-sub {
+        margin: 10px 0 0;
+        color: var(--pt-muted);
+        font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif);
+        font-size: clamp(0.72rem, 2.9vw, 0.85rem);
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        animation: pt-rise 380ms var(--pt-ease) 150ms both;
+      }
+      .pt-sub span {
+        white-space: nowrap;
+      }
+      .pt-line {
+        display: block;
+        width: clamp(56px, 18vw, 120px);
+        height: 1px;
+        margin-top: clamp(18px, 3vh, 24px);
+        background: var(--pt-accent);
+        transform: scaleX(0);
+        animation: pt-line 420ms var(--pt-ease) 180ms both;
+      }
+      @keyframes pt-fade {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes pt-rise {
+        from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes pt-line {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes pt-out {
+        to { opacity: 0; visibility: hidden; }
+      }
+      /* Leaving for another page: a cover in the page color fades in over the
+         current one (200ms) — with the project's number, title and teal line
+         rising when the link opens a Project Gallery category, which that page's
+         overlay then holds (pt-continue) — or the next page fades in from the
+         same color (pt-arrive, 280ms). */
+      .pt-cover {
+        opacity: 0;
+        transition: opacity 200ms var(--pt-ease);
+      }
+      .pt-cover.is-visible {
+        opacity: 1;
+      }
+      .pt-cover .pt-number,
+      .pt-cover .pt-title,
+      .pt-cover .pt-line {
+        animation: none;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        transition: opacity 200ms var(--pt-ease) 40ms, transform 200ms var(--pt-ease) 40ms;
+      }
+      .pt-cover .pt-line {
+        transform: scaleX(0);
+      }
+      .pt-cover.is-visible .pt-number,
+      .pt-cover.is-visible .pt-title,
+      .pt-cover.is-visible .pt-line {
+        opacity: 1;
+        transform: none;
+      }
+      :root.pt-arrive body {
+        animation: pt-arrive 280ms var(--pt-ease) both;
+      }
+      @keyframes pt-arrive {
+        from { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pt-overlay {
+          display: none;
+        }
+        .pt-cover,
+        .pt-cover * {
+          transition: none;
+        }
+        :root.pt-arrive body {
+          animation: none;
+        }
       }
     </style>
     <script>
-      /* Page-transition boot. Inlined into every page's <head> by
-         scripts/generate-page-transition.js (edit here, then `npm run build`), so
-         it runs before the overlay is parsed.
-      
-         - Marks <html class="js">: styles that hide content until a script
-           reveals it are scoped to it, so nothing stays hidden if scripts fail.
-         - The branded intro (<html class="pt-intro">, about 2s, CSS only) plays
-           once per browsing session: never again on later pages, never for
-           Back/Forward, ?open= links straight to a piece, reduced motion or
-           data saving. It never blocks input; the overlay ignores the pointer.
-         - Arriving at a Project Gallery page from another page of this site
-           afterwards, its overlay holds the number, title and line the leaving
-           page's cover brought in (<html class="pt-intro pt-continue">, ~1.4s).
-         - Arriving at any other page from this site, the page fades in briefly
-           (<html class="pt-arrive">) from the leaving page's cover. */
-      (function () {
-        var root = document.documentElement;
-        root.classList.add("js");
-        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
-        var backForward = nav && nav.type === "back_forward";
-        var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var saveData = navigator.connection && navigator.connection.saveData;
-        var seen = false;
-        try {
-          seen = sessionStorage.getItem("pt-seen") === "1";
-          sessionStorage.setItem("pt-seen", "1");
-        } catch (e) {}
-        var internal = false;
-        try {
-          internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
-        } catch (e) {}
-        var direct = backForward || /[?&]open=/.test(location.search) || reduced || saveData;
-        var project = /\/pages\/[a-z0-9-]+\.html$/.test(location.pathname);
-        var resume = !direct && seen && internal && project;
-        if (direct || (seen && !resume)) {
-          root.classList.add("pt-skip");
-          if (internal && !backForward && !reduced) root.classList.add("pt-arrive");
-          return;
-        }
-        root.classList.add("pt-intro");
-        if (resume) root.classList.add("pt-continue");
-        // pt-continue stays: dropping it mid-animation (a late first paint) would
-        // restart the overlay's timing and replay the entrance.
-        window.__ptEnd = function () {
-          root.classList.remove("pt-intro");
-        };
-        setTimeout(window.__ptEnd, resume ? 1500 : 2300);
+      /* Page-transition boot. Inlined into every page's <head> by
+         scripts/generate-page-transition.js (edit here, then `npm run build`), so
+         it runs before the overlay is parsed.
+
+         - Marks <html class="js">: styles that hide content until a script
+           reveals it are scoped to it, so nothing stays hidden if scripts fail.
+         - The branded intro (<html class="pt-intro">, about 2s, CSS only) plays
+           once per browsing session: never again on later pages, never for
+           Back/Forward, ?open= links straight to a piece, reduced motion or
+           data saving. It never blocks input; the overlay ignores the pointer.
+         - Arriving at a Project Gallery page from another page of this site
+           afterwards, its overlay holds the number, title and line the leaving
+           page's cover brought in (<html class="pt-intro pt-continue">, ~1.4s).
+         - Arriving at any other page from this site, the page fades in briefly
+           (<html class="pt-arrive">) from the leaving page's cover. */
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+        var backForward = nav && nav.type === "back_forward";
+        var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var saveData = navigator.connection && navigator.connection.saveData;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem("pt-seen") === "1";
+          sessionStorage.setItem("pt-seen", "1");
+        } catch (e) {}
+        var internal = false;
+        try {
+          internal = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch (e) {}
+        var direct = backForward || /[?&]open=/.test(location.search) || reduced || saveData;
+        var project = /\/pages\/[a-z0-9-]+\.html$/.test(location.pathname);
+        var resume = !direct && seen && internal && project;
+        if (direct || (seen && !resume)) {
+          root.classList.add("pt-skip");
+          if (internal && !backForward && !reduced) root.classList.add("pt-arrive");
+          return;
+        }
+        root.classList.add("pt-intro");
+        if (resume) root.classList.add("pt-continue");
+        // pt-continue stays: dropping it mid-animation (a late first paint) would
+        // restart the overlay's timing and replay the entrance.
+        window.__ptEnd = function () {
+          root.classList.remove("pt-intro");
+        };
+        setTimeout(window.__ptEnd, resume ? 1500 : 2300);
       })();
     </script>
-    <script src="js/page-transition.js?v=7735496f" defer></script>
-    <script src="js/motion.js?v=1f77399a" defer></script>
+    <script src="js/page-transition.js?v=eb23b94b" defer></script>
+    <script src="js/motion.js?v=7949502d" defer></script>
     <!-- PAGE TRANSITION HEAD END -->
-    <script src="data/locales/en.js?v=3a3a7ebb" defer></script>
+    <script src="data/locales/en.js?v=71c55e4e" defer></script>
     <link rel="stylesheet" href="css/style.css?v=3e924b52" />
-    <link rel="stylesheet" href="css/search.css?v=0110a132" />
-    <script src="js/search.js?v=1d2c1a7c" defer></script>
-    <script src="js/mobile-nav.js?v=2ae099b5" defer></script>
-    <link rel="stylesheet" href="css/content-protection.css?v=c3b61652" />
-    <script src="js/content-protection.js?v=9eebd082" defer></script>
-    <link rel="stylesheet" href="css/hero-parallax.css?v=7eaefedf" />
-    <link rel="stylesheet" href="css/mobile-featured.css?v=fc570ad6" />
+    <link rel="stylesheet" href="css/search.css?v=e5454bba" />
+    <script src="js/search.js?v=97321870" defer></script>
+    <script src="js/mobile-nav.js?v=4252e5ac" defer></script>
+    <link rel="stylesheet" href="css/content-protection.css?v=63f968ad" />
+    <script src="js/content-protection.js?v=3906f932" defer></script>
+    <link rel="stylesheet" href="css/hero-parallax.css?v=79335ea3" />
+    <link rel="stylesheet" href="css/mobile-featured.css?v=290b4fb1" />
     <!-- MOBILE FEATURED PRELOAD START --><link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="assets/images/featured/hooga-key-visual-480.avif 480w, assets/images/featured/hooga-key-visual-960.avif 960w" imagesizes="(max-width: 279px) 190px, (max-width: 441px) 68vw, (max-width: 760px) 300px, 1px" fetchpriority="high" /><!-- MOBILE FEATURED PRELOAD END -->
-    <link rel="stylesheet" href="css/mobile-gallery.css?v=45068d2f" />
-    <link rel="stylesheet" href="css/reel-viewer.css?v=3fa46404" />
-    <link rel="stylesheet" href="css/mobile-about.css?v=a2a5a77f" />
-    <link rel="stylesheet" href="css/mobile-capabilities.css?v=e5313320" />
-    <link rel="stylesheet" href="css/mobile-dock.css?v=e775f52d" />
-    <link rel="stylesheet" href="css/mobile-timeline.css?v=cf1fbb09" />
-    <link rel="stylesheet" href="css/mobile-brands.css?v=0b264124" />
-    <link rel="stylesheet" href="css/mobile-foundation.css?v=61759af7" />
-    <link rel="stylesheet" href="css/mobile-contact.css?v=687b5799" />
-    <link rel="stylesheet" href="css/mobile-tabbar.css?v=c558dd68" />
-    <link rel="stylesheet" href="css/zoom-resilience.css?v=bc6466e5" />
-    <script src="js/zoom-chrome.js?v=fcdd07de" defer></script>
-    <script src="js/gallery-categories-data.js?v=b3673346" defer></script>
-    <script src="js/mobile-gallery-data.js?v=a2bb9031" defer></script>
-    <script src="js/reel-preview.js?v=69dd41b3" defer></script>
-    <script src="js/reel-viewer.js?v=f3ed3bd1" defer></script>
-    <script src="js/mobile-gallery.js?v=23cbd88c" defer></script>
-    <script src="js/mobile-capabilities.js?v=44eab81c" defer></script>
-    <script src="js/mobile-dock.js?v=33ec1dea" defer></script>
-    <script src="js/mobile-timeline.js?v=08d17690" defer></script>
-    <script src="js/mobile-brands.js?v=4d9cae01" defer></script>
-    <script src="js/mobile-foundation.js?v=3f6e361e" defer></script>
+    <link rel="stylesheet" href="css/gallery-coverflow.css?v=b60a5387" />
+    <link rel="stylesheet" href="css/reel-viewer.css?v=405ce808" />
+    <link rel="stylesheet" href="css/mobile-about.css?v=11226e6a" />
+    <link rel="stylesheet" href="css/mobile-capabilities.css?v=6e5da474" />
+    <link rel="stylesheet" href="css/mobile-dock.css?v=b708a5d8" />
+    <link rel="stylesheet" href="css/mobile-timeline.css?v=3509e309" />
+    <link rel="stylesheet" href="css/mobile-brands.css?v=dbcbcc70" />
+    <link rel="stylesheet" href="css/mobile-foundation.css?v=b9722860" />
+    <link rel="stylesheet" href="css/mobile-contact.css?v=4ef5ec6c" />
+    <link rel="stylesheet" href="css/mobile-tabbar.css?v=b91cb0b9" />
+    <link rel="stylesheet" href="css/zoom-resilience.css?v=ab74e4e3" />
+    <script src="js/zoom-chrome.js?v=1d0aed44" defer></script>
+    <script src="js/gallery-categories-data.js?v=24608396" defer></script>
+    <script src="js/reel-viewer.js?v=fce54fa5" defer></script>
+    <script src="js/mobile-capabilities.js?v=b8284800" defer></script>
+    <script src="js/mobile-dock.js?v=317c56d0" defer></script>
+    <script src="js/mobile-timeline.js?v=e4920817" defer></script>
+    <script src="js/mobile-brands.js?v=56e885d7" defer></script>
+    <script src="js/mobile-foundation.js?v=0b28218f" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async></script>
     <script src="js/script.js?v=16dabef7" defer></script>
-    <script src="js/home-previews.js?v=9a084964" defer></script>
-    <script src="js/gallery-thumbs.js?v=4748a45d" defer></script>
-    <script src="js/reel-manifest.js?v=1f8e7a44" defer></script>
+    <script src="js/home-previews.js?v=5d4e0181" defer></script>
+    <script src="js/gallery-thumbs.js?v=273b023d" defer></script>
+    <script src="js/reel-manifest.js?v=192ab558" defer></script>
     <script src="js/publication-manifest.js?v=794244c9" defer></script>
     <script src="js/publication-meta.js?v=304e89be" defer></script>
-    <script src="js/home-visual-pool.js?v=de930035" defer></script>
-    <script src="js/hero-parallax.js?v=34cba27a" defer></script>
-    <script src="js/mobile-featured-data.js?v=2e862228" defer></script>
-    <script src="js/mobile-featured.js?v=42e14828" defer></script>
-    <script src="js/gallery-index.js?v=cdd82082" defer></script>
+    <script src="js/home-visual-pool.js?v=72748819" defer></script>
+    <script src="js/hero-parallax.js?v=78f55f25" defer></script>
+    <script src="js/mobile-featured-data.js?v=93eb233f" defer></script>
+    <script src="js/mobile-featured.js?v=e1c8b56c" defer></script>
+    <script src="js/reel-preview.js?v=5495df88" defer></script>
+    <script src="js/gallery-index.js?v=9fd49dfe" defer></script>
   </head>
 
   <body>
@@ -504,132 +502,96 @@
         </p>
       </div>
 
-<!-- MOBILE GALLERY START -->
-      <div class="mobile-gallery-index">
-        <a class="mobile-gallery-card" href="pages/editorial-layout.html" data-category="editorial-layout" aria-labelledby="mobile-gallery-title-01">
-          <div class="mobile-gallery-media">
-            <img class="mobile-gallery-preview" width="520" height="402" alt="Editorial &amp; Layout Design selected work" loading="eager" fetchpriority="high" decoding="async" data-i18n-attr="alt:gallery.selectedWork" data-i18n-vars='{"title":"@category.editorial-layout.title"}' />
-            <noscript><picture><source media="(max-width: 760px)" srcset="assets/images/home-previews/editorial-layout/dunlopillo-suite-mattress-catalogue-2026-web-page-01-3av.webp" /><img width="520" height="402" alt="Editorial &amp; Layout Design selected work"  decoding="async" /></picture></noscript>
+<!-- GALLERY COVERFLOW START -->
+      <div class="gallery-coverflow" role="group" aria-roledescription="carousel" aria-label="Project Gallery categories" data-i18n-attr="aria-label:dockNav.label;aria-roledescription:a11y.carousel">
+        <div class="gallery-coverflow-stage" id="gallery-stage">
+          <div class="gallery-coverflow-card" data-category="editorial-layout">
+            <div class="gallery-coverflow-visuals">
+              <div class="gallery-coverflow-frame gallery-coverflow-cover is-visible is-front"><picture><img src="assets/documents/editorial-layout/covers/porta-mobili-brand-deck-web.jpg" width="901" height="696" alt="Porta Mobili brand deck cover with a close-up of a sculpted wooden chair." loading="lazy" decoding="async" draggable="false" /></picture></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/editorial-layout/porta-mobili-brand-deck-web-page-02-hob.webp" alt="An interior page of the Porta Mobili brand deck." decoding="async" /></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/editorial-layout/hooga-living-room-collection-2026-web-page-02-786.webp" alt="An interior page of the Hooga Living Room Collection catalogue." decoding="async" /></div>
+            </div>
+            <button type="button" class="gallery-coverflow-card-hit gallery-coverflow-card-select" aria-labelledby="gallery-category-01" tabindex="-1" hidden></button>
+            <a class="gallery-coverflow-card-hit gallery-coverflow-card-open" href="pages/editorial-layout.html" aria-labelledby="gallery-explore-01 gallery-category-01" draggable="false" hidden></a>
           </div>
-          <div class="mobile-gallery-info">
-            <p class="mobile-gallery-number">01 / <span data-i18n="category.editorial-layout.label">EDITORIAL</span></p>
-            <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-01" data-i18n="category.editorial-layout.title">Editorial &amp; Layout Design</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.editorial-layout.short">Catalogues, brand books, and publication systems.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.publications" data-i18n-count="8">8 publications</p>
+          <div class="gallery-coverflow-card" data-category="social-media-campaigns">
+            <div class="gallery-coverflow-visuals">
+              <div class="gallery-coverflow-frame gallery-coverflow-cover is-visible is-front"><picture><source srcset="assets/images/home-previews/social-media-campaigns/hms5-14mep.avif" type="image/avif" /><img src="assets/images/home-previews/social-media-campaigns/hms5-14mep.webp" width="900" height="900" alt="Hooga Quiet Comfort campaign visual with a lounge chair in a sunlit field." loading="lazy" decoding="async" draggable="false" /></picture></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/social-media-campaigns/1-feather-recliner-v2-11prl.webp" alt="A campaign visual for the Feather Recliner." decoding="async" /></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/social-media-campaigns/marw33-1-172vf.webp" alt="Overhead campaign visual of a woman reading on a Mooni mattress." decoding="async" /></div>
+            </div>
+            <button type="button" class="gallery-coverflow-card-hit gallery-coverflow-card-select" aria-labelledby="gallery-category-02" tabindex="-1" hidden></button>
+            <a class="gallery-coverflow-card-hit gallery-coverflow-card-open" href="pages/social-media-campaigns.html" aria-labelledby="gallery-explore-02 gallery-category-02" draggable="false" hidden></a>
           </div>
-        </a>
-        <a class="mobile-gallery-card" href="pages/social-media-campaigns.html" data-category="social-media-campaigns" aria-labelledby="mobile-gallery-title-02">
-          <div class="mobile-gallery-media">
-            <img class="mobile-gallery-preview" width="900" height="900" alt="Social Media Campaigns &amp; Key Visuals selected work" loading="lazy" decoding="async" data-i18n-attr="alt:gallery.selectedWork" data-i18n-vars='{"title":"@category.social-media-campaigns.title"}' />
-            <noscript><picture><source media="(max-width: 760px)" srcset="assets/images/home-previews/social-media-campaigns/hms5-14mep.webp" /><img width="900" height="900" alt="Social Media Campaigns &amp; Key Visuals selected work" loading="lazy" decoding="async" /></picture></noscript>
+          <div class="gallery-coverflow-card" data-category="print-brand-collateral">
+            <div class="gallery-coverflow-visuals">
+              <div class="gallery-coverflow-frame gallery-coverflow-cover is-visible is-front"><picture><source srcset="assets/images/home-previews/print-brand-collateral/1-2-1yigh.avif" type="image/avif" /><img src="assets/images/home-previews/print-brand-collateral/1-2-1yigh.webp" width="944" height="900" alt="Dunlopillo Wake Up Refreshed campaign shown on two outdoor billboards." loading="lazy" decoding="async" draggable="false" /></picture></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/print-brand-collateral/mockup-edsa-wall-mural-3kcha.webp" alt="An outdoor wall mural shown in an EDSA placement mockup." decoding="async" /></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/print-brand-collateral/34-2-2tfml.webp" alt="Etro Home Interiors print advertisement and matching delivery-truck wrap." decoding="async" /></div>
+            </div>
+            <button type="button" class="gallery-coverflow-card-hit gallery-coverflow-card-select" aria-labelledby="gallery-category-03" tabindex="-1" hidden></button>
+            <a class="gallery-coverflow-card-hit gallery-coverflow-card-open" href="pages/print-brand-collateral.html" aria-labelledby="gallery-explore-03 gallery-category-03" draggable="false" hidden></a>
           </div>
-          <div class="mobile-gallery-info">
-            <p class="mobile-gallery-number">02 / <span data-i18n="category.social-media-campaigns.label">CAMPAIGNS</span></p>
-            <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-02" data-i18n="category.social-media-campaigns.title">Social Media Campaigns &amp; Key Visuals</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.social-media-campaigns.short">Key visuals and cohesive social campaign systems.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.images" data-i18n-count="441">441 images</p>
+          <div class="gallery-coverflow-card" data-category="commercial-lifestyle-photography">
+            <div class="gallery-coverflow-visuals">
+              <div class="gallery-coverflow-frame gallery-coverflow-cover is-visible is-front"><picture><source srcset="assets/images/home-previews/commercial-lifestyle-photography/dscf7388-hdr-h266.avif" type="image/avif" /><img src="assets/images/home-previews/commercial-lifestyle-photography/dscf7388-hdr-h266.webp" width="1200" height="900" alt="A warmly lit home photographed from the garden at dusk." loading="lazy" decoding="async" draggable="false" /></picture></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/commercial-lifestyle-photography/bw-2025-02-8vhg.webp" alt="Lifestyle photograph of a model posed on a sculpted sofa." decoding="async" /></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/commercial-lifestyle-photography/enea-velvet-nubola-techwall-2025-kfm9.webp" alt="Interior photograph of a dining room and shelving system." decoding="async" /></div>
+            </div>
+            <button type="button" class="gallery-coverflow-card-hit gallery-coverflow-card-select" aria-labelledby="gallery-category-04" tabindex="-1" hidden></button>
+            <a class="gallery-coverflow-card-hit gallery-coverflow-card-open" href="pages/commercial-lifestyle-photography.html" aria-labelledby="gallery-explore-04 gallery-category-04" draggable="false" hidden></a>
           </div>
-        </a>
-        <a class="mobile-gallery-card" href="pages/print-brand-collateral.html" data-category="print-brand-collateral" aria-labelledby="mobile-gallery-title-03">
-          <div class="mobile-gallery-media">
-            <img class="mobile-gallery-preview" width="640" height="990" alt="Print &amp; Brand Collateral selected work" loading="lazy" decoding="async" data-i18n-attr="alt:gallery.selectedWork" data-i18n-vars='{"title":"@category.print-brand-collateral.title"}' />
-            <noscript><picture><source media="(max-width: 760px)" srcset="assets/images/home-previews/print-brand-collateral/mockup-edsa-wall-mural-3kcha.webp" /><img width="640" height="990" alt="Print &amp; Brand Collateral selected work" loading="lazy" decoding="async" /></picture></noscript>
+          <div class="gallery-coverflow-card" data-category="short-form-video-reels">
+            <div class="gallery-coverflow-visuals">
+              <div class="gallery-coverflow-frame gallery-coverflow-cover is-visible is-front"><picture><source srcset="assets/images/home-previews/short-form-video-reels/0904-9-2ln9.avif" type="image/avif" /><img src="assets/images/home-previews/short-form-video-reels/0904-9-2ln9.webp" width="640" height="1138" alt="Reel poster with a presenter in a white shirt inside a bright showroom." loading="lazy" decoding="async" draggable="false" /></picture><div class="gallery-coverflow-reel" data-preview-video="assets/videos/short-form-reels/previews/0904%209.mp4" aria-hidden="true"></div></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/short-form-video-reels/mooni-july-1-8p5m.webp" alt="Hands holding a Mooni mattress campaign poster." decoding="async" /><div class="gallery-coverflow-reel" data-preview-video="assets/videos/short-form-reels/previews/MOONI%20JULY%201.mp4" aria-hidden="true"></div></div>
+              <div class="gallery-coverflow-frame" aria-hidden="true"><img data-src="assets/images/home-previews/short-form-video-reels/etro-living-lore-5t5c.webp" alt="An Etro Living Lore reel poster with a patterned living room." decoding="async" /><div class="gallery-coverflow-reel" data-preview-video="assets/videos/short-form-reels/previews/ETRO%20LIVING%20LORE.mp4" aria-hidden="true"></div></div>
+            </div>
+            <button type="button" class="gallery-coverflow-card-hit gallery-coverflow-card-select" aria-labelledby="gallery-category-05" tabindex="-1" hidden></button>
+            <a class="gallery-coverflow-card-hit gallery-coverflow-card-open" href="pages/short-form-video-reels.html" aria-labelledby="gallery-explore-05 gallery-category-05" draggable="false" hidden></a>
           </div>
-          <div class="mobile-gallery-info">
-            <p class="mobile-gallery-number">03 / <span data-i18n="category.print-brand-collateral.label">PRINT</span></p>
-            <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-03" data-i18n="category.print-brand-collateral.title">Print &amp; Brand Collateral</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.print-brand-collateral.short">Billboards, brochures, and branded print.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.images" data-i18n-count="48">48 images</p>
+        </div>
+        <div class="gallery-coverflow-controls" hidden>
+          <button type="button" class="gallery-coverflow-arrow" data-gallery-step="-1" aria-label="Previous Category" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:dockNav.prev"><span aria-hidden="true"></span></button>
+          <div class="gallery-coverflow-dots" role="group" aria-label="Project Gallery categories" data-i18n-attr="aria-label:dockNav.label">
+            <button type="button" class="gallery-coverflow-dot" aria-label="1 of 5: Editorial &amp; Layout Design" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:featured.slideLabel" data-i18n-vars='{"index":1,"total":5,"title":"@category.editorial-layout.title"}' aria-current="true"></button>
+            <button type="button" class="gallery-coverflow-dot" aria-label="2 of 5: Social Media Campaigns &amp; Key Visuals" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:featured.slideLabel" data-i18n-vars='{"index":2,"total":5,"title":"@category.social-media-campaigns.title"}'></button>
+            <button type="button" class="gallery-coverflow-dot" aria-label="3 of 5: Print &amp; Brand Collateral" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:featured.slideLabel" data-i18n-vars='{"index":3,"total":5,"title":"@category.print-brand-collateral.title"}'></button>
+            <button type="button" class="gallery-coverflow-dot" aria-label="4 of 5: Commercial &amp; Lifestyle Photography" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:featured.slideLabel" data-i18n-vars='{"index":4,"total":5,"title":"@category.commercial-lifestyle-photography.title"}'></button>
+            <button type="button" class="gallery-coverflow-dot" aria-label="5 of 5: Short-Form Video &amp; Reels" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:featured.slideLabel" data-i18n-vars='{"index":5,"total":5,"title":"@category.short-form-video-reels.title"}'></button>
           </div>
-        </a>
-        <a class="mobile-gallery-card" href="pages/commercial-lifestyle-photography.html" data-category="commercial-lifestyle-photography" aria-labelledby="mobile-gallery-title-04">
-          <div class="mobile-gallery-media">
-            <img class="mobile-gallery-preview" width="689" height="900" alt="Commercial &amp; Lifestyle Photography selected work" loading="lazy" decoding="async" data-i18n-attr="alt:gallery.selectedWork" data-i18n-vars='{"title":"@category.commercial-lifestyle-photography.title"}' />
-            <noscript><picture><source media="(max-width: 760px)" srcset="assets/images/home-previews/commercial-lifestyle-photography/bw-2025-02-8vhg.webp" /><img width="689" height="900" alt="Commercial &amp; Lifestyle Photography selected work" loading="lazy" decoding="async" /></picture></noscript>
+          <button type="button" class="gallery-coverflow-arrow" data-gallery-step="1" aria-label="Next Category" aria-controls="gallery-stage gallery-caption" data-i18n-attr="aria-label:dockNav.next"><span aria-hidden="true"></span></button>
+        </div>
+        <div class="gallery-coverflow-captions" id="gallery-caption">
+          <div class="gallery-coverflow-caption">
+            <h3 id="gallery-category-01" data-i18n="category.editorial-layout.title">Editorial &amp; Layout Design</h3>
+            <p data-i18n="category.editorial-layout.short">Catalogues, brand books, and publication systems.</p>
+            <a class="gallery-coverflow-explore" id="gallery-explore-01" href="pages/editorial-layout.html" aria-describedby="gallery-category-01" data-i18n="gallery.exploreCategory">Explore Category</a>
           </div>
-          <div class="mobile-gallery-info">
-            <p class="mobile-gallery-number">04 / <span data-i18n="category.commercial-lifestyle-photography.label">PHOTOGRAPHY</span></p>
-            <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-04" data-i18n="category.commercial-lifestyle-photography.title">Commercial &amp; Lifestyle Photography</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.commercial-lifestyle-photography.short">Product, interior, and lifestyle photography.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.photographs" data-i18n-count="126">126 photographs</p>
+          <div class="gallery-coverflow-caption">
+            <h3 id="gallery-category-02" data-i18n="category.social-media-campaigns.title">Social Media Campaigns &amp; Key Visuals</h3>
+            <p data-i18n="category.social-media-campaigns.short">Key visuals and cohesive social campaign systems.</p>
+            <a class="gallery-coverflow-explore" id="gallery-explore-02" href="pages/social-media-campaigns.html" aria-describedby="gallery-category-02" data-i18n="gallery.exploreCategory">Explore Category</a>
           </div>
-        </a>
-        <a class="mobile-gallery-card" href="pages/short-form-video-reels.html" data-category="short-form-video-reels" aria-labelledby="mobile-gallery-title-05">
-          <div class="mobile-gallery-media">
-            <img class="mobile-gallery-preview" width="640" height="1138" alt="Short-Form Video &amp; Reels selected work" loading="lazy" decoding="async" data-i18n-attr="alt:gallery.selectedWork" data-i18n-vars='{"title":"@category.short-form-video-reels.title"}' />
-            <noscript><picture><source media="(max-width: 760px)" srcset="assets/images/home-previews/short-form-video-reels/0904-9-2ln9.webp" /><img width="640" height="1138" alt="Short-Form Video &amp; Reels selected work" loading="lazy" decoding="async" /></picture></noscript>
+          <div class="gallery-coverflow-caption">
+            <h3 id="gallery-category-03" data-i18n="category.print-brand-collateral.title">Print &amp; Brand Collateral</h3>
+            <p data-i18n="category.print-brand-collateral.short">Billboards, brochures, and branded print.</p>
+            <a class="gallery-coverflow-explore" id="gallery-explore-03" href="pages/print-brand-collateral.html" aria-describedby="gallery-category-03" data-i18n="gallery.exploreCategory">Explore Category</a>
           </div>
-          <div class="mobile-gallery-info">
-            <p class="mobile-gallery-number">05 / <span data-i18n="category.short-form-video-reels.label">MOTION</span></p>
-            <div class="mobile-gallery-title-row"><h3 id="mobile-gallery-title-05" data-i18n="category.short-form-video-reels.title">Short-Form Video &amp; Reels</h3></div>
-            <p class="mobile-gallery-description" data-i18n="category.short-form-video-reels.short">Social reels and brand films.</p>
-            <p class="mobile-gallery-count" data-i18n="gallery.count.videos" data-i18n-count="62">62 videos</p>
+          <div class="gallery-coverflow-caption">
+            <h3 id="gallery-category-04" data-i18n="category.commercial-lifestyle-photography.title">Commercial &amp; Lifestyle Photography</h3>
+            <p data-i18n="category.commercial-lifestyle-photography.short">Product, interior, and lifestyle photography.</p>
+            <a class="gallery-coverflow-explore" id="gallery-explore-04" href="pages/commercial-lifestyle-photography.html" aria-describedby="gallery-category-04" data-i18n="gallery.exploreCategory">Explore Category</a>
           </div>
-        </a>
+          <div class="gallery-coverflow-caption">
+            <h3 id="gallery-category-05" data-i18n="category.short-form-video-reels.title">Short-Form Video &amp; Reels</h3>
+            <p data-i18n="category.short-form-video-reels.short">Social reels and brand films.</p>
+            <a class="gallery-coverflow-explore" id="gallery-explore-05" href="pages/short-form-video-reels.html" aria-describedby="gallery-category-05" data-i18n="gallery.exploreCategory">Explore Category</a>
+          </div>
+        </div>
+        <p class="gallery-coverflow-status" role="status"></p>
       </div>
-      <!-- MOBILE GALLERY END -->
-
-      <div class="showcase-panels">
-        <div class="showcase-panel showcase-tone-editorial" data-href="pages/editorial-layout.html" data-category="editorial-layout">
-          <div class="showcase-panel-media">
-            <div class="showcase-panel-overlay"></div>
-          </div>
-          <div class="showcase-panel-content">
-            <button type="button" class="showcase-panel-trigger" aria-expanded="false" aria-controls="showcase-more-1">
-              <h3 class="showcase-panel-name" data-i18n="category.editorial-layout.title">Editorial &amp; Layout Design</h3>
-            </button>
-            <p class="showcase-panel-summary" id="showcase-more-1" data-i18n="category.editorial-layout.lede">Catalogues, collection books, and brand documents built on considered grids, typography, and pacing.</p>
-          </div>
-        </div>
-
-        <div class="showcase-panel showcase-tone-campaign" data-href="pages/social-media-campaigns.html" data-category="social-media-campaigns">
-          <div class="showcase-panel-media">
-            <div class="showcase-panel-overlay"></div>
-          </div>
-          <div class="showcase-panel-content">
-            <button type="button" class="showcase-panel-trigger" aria-expanded="false" aria-controls="showcase-more-2">
-              <h3 class="showcase-panel-name" data-i18n="category.social-media-campaigns.title">Social Media Campaigns &amp; Key Visuals</h3>
-            </button>
-            <p class="showcase-panel-summary" id="showcase-more-2" data-i18n="category.social-media-campaigns.panel">Key visuals adapted across social posts, carousels, and promotions.</p>
-          </div>
-        </div>
-
-        <div class="showcase-panel showcase-tone-presentation" data-href="pages/print-brand-collateral.html" data-category="print-brand-collateral">
-          <div class="showcase-panel-media">
-            <div class="showcase-panel-overlay"></div>
-          </div>
-          <div class="showcase-panel-content">
-            <button type="button" class="showcase-panel-trigger" aria-expanded="false" aria-controls="showcase-more-3">
-              <h3 class="showcase-panel-name" data-i18n="category.print-brand-collateral.title">Print &amp; Brand Collateral</h3>
-            </button>
-            <p class="showcase-panel-summary" id="showcase-more-3" data-i18n="category.print-brand-collateral.panel">Billboards, posters, brochures, and event pieces made to carry a brand off-screen.</p>
-          </div>
-        </div>
-
-        <div class="showcase-panel showcase-tone-retail" data-href="pages/commercial-lifestyle-photography.html" data-category="commercial-lifestyle-photography">
-          <div class="showcase-panel-media">
-            <div class="showcase-panel-overlay"></div>
-          </div>
-          <div class="showcase-panel-content">
-            <button type="button" class="showcase-panel-trigger" aria-expanded="false" aria-controls="showcase-more-4">
-              <h3 class="showcase-panel-name" data-i18n="category.commercial-lifestyle-photography.title">Commercial &amp; Lifestyle Photography</h3>
-            </button>
-            <p class="showcase-panel-summary" id="showcase-more-4" data-i18n="category.commercial-lifestyle-photography.panel">Product, interior, and lifestyle photography for catalogues, campaigns, and social content.</p>
-          </div>
-        </div>
-
-        <div class="showcase-panel showcase-tone-digital" data-href="pages/short-form-video-reels.html" data-category="short-form-video-reels">
-          <div class="showcase-panel-media">
-            <div class="showcase-panel-overlay"></div>
-          </div>
-          <div class="showcase-panel-content">
-            <button type="button" class="showcase-panel-trigger" aria-expanded="false" aria-controls="showcase-more-5">
-              <h3 class="showcase-panel-name" data-i18n="category.short-form-video-reels.title">Short-Form Video &amp; Reels</h3>
-            </button>
-            <p class="showcase-panel-summary" id="showcase-more-5" data-i18n="category.short-form-video-reels.lede">Short vertical videos that present products and spaces for fast-moving social feeds.</p>
-          </div>
-        </div>
-      </div>
+      <!-- GALLERY COVERFLOW END -->
     </section>
 
     <section class="about" id="about" aria-labelledby="about-heading">
@@ -1695,7 +1657,7 @@
         <span class="mobile-tabbar-label" data-i18n="tab.contact">Contact</span>
       </a>
     </nav>
-    <script src="js/mobile-tabbar.js?v=e7c073c6" defer></script>
-    <script src="js/home-return.js?v=0fa274f9" defer></script>
+    <script src="js/mobile-tabbar.js?v=a69b5545" defer></script>
+    <script src="js/home-return.js?v=f5cadd5e" defer></script>
   </body>
 </html>

@@ -283,7 +283,7 @@ window.MOBILE_GALLERY_DATA = [
     "label": "PHOTOGRAPHY",
     "title": "Commercial & Lifestyle Photography",
     "description": "Product, interior, and lifestyle photography.",
-    "count": 126,
+    "count": 107,
     "unit": "photographs",
     "number": "04",
     "previews": [
@@ -293,7 +293,7 @@ window.MOBILE_GALLERY_DATA = [
         "height": 900
       },
       {
-        "src": "assets/images/home-previews/commercial-lifestyle-photography/dsf2269-hdr-webp-azid.webp",
+        "src": "assets/images/home-previews/commercial-lifestyle-photography/dsf2341-hdr-webp-ah5f.webp",
         "width": 1200,
         "height": 900
       },
@@ -318,7 +318,7 @@ window.MOBILE_GALLERY_DATA = [
         "height": 900
       },
       {
-        "src": "assets/images/home-previews/commercial-lifestyle-photography/9-12af7.webp",
+        "src": "assets/images/home-previews/commercial-lifestyle-photography/hooga-ig-carouselartboard-6-xjzi.webp",
         "width": 900,
         "height": 900
       },
@@ -374,7 +374,7 @@ window.MOBILE_GALLERY_DATA = [
     "label": "MOTION",
     "title": "Short-Form Video & Reels",
     "description": "Social reels and brand films.",
-    "count": 62,
+    "count": 46,
     "unit": "videos",
     "number": "05",
     "previews": [
@@ -386,18 +386,25 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/0904 9.mp4"
       },
       {
-        "src": "assets/images/home-previews/short-form-video-reels/mooni-fw20202-3-3v26.webp",
+        "src": "assets/images/home-previews/short-form-video-reels/mooni-july-1-8p5m.webp",
         "width": 640,
         "height": 1138,
-        "reel": "MOONI FW20202.3.mp4",
-        "reelPreview": "previews/MOONI FW20202.3.mp4"
+        "reel": "MOONI JULY 1.mp4",
+        "reelPreview": "previews/MOONI JULY 1.mp4"
       },
       {
-        "src": "assets/images/home-previews/short-form-video-reels/0202-4-2rfs.webp",
+        "src": "assets/images/home-previews/short-form-video-reels/etro-living-lore-5t5c.webp",
+        "width": 1600,
+        "height": 900,
+        "reel": "ETRO LIVING LORE.mp4",
+        "reelPreview": "previews/ETRO LIVING LORE.mp4"
+      },
+      {
+        "src": "assets/images/home-previews/short-form-video-reels/riflessi-nubola-211f.webp",
         "width": 640,
         "height": 1138,
-        "reel": "0202 (4).mp4",
-        "reelPreview": "previews/0202 (4).mp4"
+        "reel": "RIFLESSI NUBOLA.mp4",
+        "reelPreview": "previews/RIFLESSI NUBOLA.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/hooga-jr1-3v1j.webp",
@@ -407,6 +414,13 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/HOOGA JR1.mp4"
       },
       {
+        "src": "assets/images/home-previews/short-form-video-reels/bw-image-history-5ox4.webp",
+        "width": 1600,
+        "height": 900,
+        "reel": "BW IMAGE HISTORY.mp4",
+        "reelPreview": "previews/BW IMAGE HISTORY.mp4"
+      },
+      {
         "src": "assets/images/home-previews/short-form-video-reels/1120june-reels-dunlopillo-dr-flex-9di4.webp",
         "width": 640,
         "height": 1138,
@@ -414,11 +428,11 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/1120JUNE-REELS_Dunlopillo-Dr.Flex.mp4"
       },
       {
-        "src": "assets/images/home-previews/short-form-video-reels/mooni-reel-598f.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "MOONI REEL.mp4",
-        "reelPreview": "previews/MOONI REEL.mp4"
+        "src": "assets/images/home-previews/short-form-video-reels/etro-making-of-reed-7v3a.webp",
+        "width": 1600,
+        "height": 900,
+        "reel": "ETRO MAKING OF REED.mp4",
+        "reelPreview": "previews/ETRO MAKING OF REED.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/0904-4-thomas-5cfy.webp",
@@ -426,13 +440,6 @@ window.MOBILE_GALLERY_DATA = [
         "height": 900,
         "reel": "0904 4 THOMAS.mp4",
         "reelPreview": "previews/0904 4 THOMAS.mp4"
-      },
-      {
-        "src": "assets/images/home-previews/short-form-video-reels/riflessi-nubola-211f.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "RIFLESSI NUBOLA.mp4",
-        "reelPreview": "previews/RIFLESSI NUBOLA.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/myw16-33nz.webp",
@@ -449,6 +456,13 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/PORTA.mp4"
       },
       {
+        "src": "assets/images/home-previews/short-form-video-reels/bw-nimbo-lfx.webp",
+        "width": 1600,
+        "height": 900,
+        "reel": "BW NIMBO.mp4",
+        "reelPreview": "previews/BW NIMBO.mp4"
+      },
+      {
         "src": "assets/images/home-previews/short-form-video-reels/h08129-ygc.webp",
         "width": 640,
         "height": 1138,
@@ -456,18 +470,11 @@ window.MOBILE_GALLERY_DATA = [
         "reelPreview": "previews/h08129.mp4"
       },
       {
-        "src": "assets/images/home-previews/short-form-video-reels/mooni-july-1-8p5m.webp",
+        "src": "assets/images/home-previews/short-form-video-reels/mooni-jr1-3tfo.webp",
         "width": 640,
         "height": 1138,
-        "reel": "MOONI JULY 1.mp4",
-        "reelPreview": "previews/MOONI JULY 1.mp4"
-      },
-      {
-        "src": "assets/images/home-previews/short-form-video-reels/0624-1-3ek6.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "0624(1).mp4",
-        "reelPreview": "previews/0624(1).mp4"
+        "reel": "MOONI JR1.mp4",
+        "reelPreview": "previews/MOONI JR1.mp4"
       },
       {
         "src": "assets/images/home-previews/short-form-video-reels/wall-mini-jardim-loop-1gk0.webp",
@@ -475,13 +482,6 @@ window.MOBILE_GALLERY_DATA = [
         "height": 1138,
         "reel": "WALL_MINI_JARDIM_LOOP.mp4",
         "reelPreview": "previews/WALL_MINI_JARDIM_LOOP.mp4"
-      },
-      {
-        "src": "assets/images/home-previews/short-form-video-reels/reel2-2-1g48.webp",
-        "width": 640,
-        "height": 1138,
-        "reel": "reel2.2.mp4",
-        "reelPreview": "previews/reel2.2.mp4"
       }
     ]
   }

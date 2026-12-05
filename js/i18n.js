@@ -44,7 +44,7 @@
   var LOADING_TIMEOUT_MS = 2500;
 
   /* LANGUAGES START — written by scripts/build-locales.js; do not edit by hand. */
-  var VERSION = "c6da5f769f";
+  var VERSION = "f2519bdb29";
   var LANGUAGES = [
     { code: "en", short: "EN", name: "English", published: true },
     { code: "es", short: "ES", name: "Español", published: false },
